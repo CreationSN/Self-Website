@@ -154,3 +154,6 @@ footer .primary:hover{color:#102144;background:#deebff}
  #jobs .arrive,#soft .arrive,#process .arrive{animation:gentle .45s ease-out both}
  @keyframes gentle{from{opacity:.36;translate:0 10px}to{opacity:1;translate:0 0}}
 }
+.hero .cv{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px;border:1px solid #8794ab77;border-radius:28px;font-size:14px;font-weight:600}
+.cv small{font-size:10px;letter-spacing:.04em}
+.cv:hover{border-color:var(--blue)}

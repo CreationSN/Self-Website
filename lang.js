@@ -41,7 +41,7 @@ Graafinen suunnittelija|Suunnitteli asiakkaiden logoja, esitteitä ja verkkograf
 function translatePage(){
 if(en)return
 const labels=ui.split('|').filter((_,i)=>i>=5 && i!==11)
-document.querySelectorAll('.hero small,.hero h3,.hero p,.hero .actions>*,h2,#research h3,#research a,footer p,footer .signature a,.top b,#log>*').forEach((el,i)=>{el.firstChild.textContent=labels[i]})
+document.querySelectorAll('.hero small:not(.cv small),.hero h3,.hero p,.hero .actions>*:not(.cv),h2,#research h3,#research a,footer p,footer .signature a,.top b,#log>*').forEach((el,i)=>{el.firstChild.textContent=labels[i]})
 $('input').placeholder=labels.at(-1)
 const copy=(fi?'Vastaa ostajan kysymyksiin|Tekoälyavustaja auttaa vertailemaan tuotteita oppaiden ja ehtojen perusteella ja ohjaa tarvittaessa asiakaspalveluun.|Automatisoi rutiinit|Yhdistän suunnittelutyökalut ja yrityksen järjestelmät, jotta tiimi voi keskittyä tiedon kopioinnin sijaan tulosten tarkistamiseen.|Lisää yhteydenottoja|Suunnittelen mobiilisivuja, joilta asiakas pääsee helposti tarjouspyyntöön tai ajanvaraukseen.|Konenäkö käytäntöön|Rakennan laitteella toimivia prototyyppejä, jotka tunnistavat ihmisiä ja mittaavat etäisyyksiä.':'ग्राहकका प्रश्नको जवाफ|एआई सहायकले उत्पादनका विवरण र नीतिका आधारमा विकल्प तुलना गर्न र आवश्यक पर्दा टोलीसँग जोडिन सघाउँछ।|दोहोरिने काम स्वचालित बनाऔँ|डिजाइन र व्यावसायिक प्रणाली जोडेर विवरण सार्ने समय बचाउँछु।|ग्राहकको सोधपुछ बढाऔँ|मोबाइलबाटै मूल्य सोध्न वा भेटको समय लिन सहज हुने वेबसाइट बनाउँछु।|कम्प्युटर भिजन|उपकरणमै मानिस चिन्ने र दूरी नाप्ने प्रणालीका नमुना बनाउँछु।').split('|')
 services.forEach((s,i)=>s.splice(0,2,...copy.slice(i*2,i*2+2)))
@@ -113,3 +113,4 @@ const processCopy={
  'प्रयोग र सुधार','म समाधानलाई तपाईंका उपकरणसँग जोड्छु, टोलीलाई चलाउन सिकाउँछु र प्रतिक्रियाका आधारमा सुधार गर्छु।']
 }
 if(!en)document.querySelectorAll('#process h3,#process h4,#process p').forEach((el,i)=>el.textContent=processCopy[lang][i])
+document.querySelector('.cv span').textContent=en?'Download CV':fi?'Lataa CV':'सीभी डाउनलोड गर्नुहोस्'
