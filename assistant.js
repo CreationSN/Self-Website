@@ -43,6 +43,10 @@ const intents=[
 [/wordpress|वर्डप्रेस/,15,19],
 [/projects?|portfolio|projekt|परियोजना/,8],
 [/\bai\b|tekoäly|एआई/,18,19]]
+for(const [code,rows] of Object.entries(localized)){
+ rows[3][0]=skillCopy[code][2]
+ rows[7][3]='work'
+}
 let lastCase=null,customAnswer=false
 function respond(raw){const facts=localized[replyLang=detect(raw)]||windowFacts;
  const q=raw.toLowerCase().trim()
@@ -53,6 +57,16 @@ function respond(raw){const facts=localized[replyLang=detect(raw)]||windowFacts;
  if(/^(hi|hello|hey|moi|hei|नमस्ते)[!. ]*$/.test(q))return info(0,facts[0][2]+' '+pick('What would you like to build?','Mitä haluaisit rakentaa?','तपाईं के बनाउन चाहनुहुन्छ?'))
  if(/electric sunset|target events/.test(q))return [facts[16]];if(intents[0][0].test(q))return info(6,pick('Rates and availability are not listed. Send your goal, budget and timeline to ','Hintoja tai saatavuutta ei ole ilmoitettu. Lähetä tavoite, budjetti ja aikataulu osoitteeseen ','शुल्क र उपलब्धता यहाँ उल्लेख छैन। लक्ष्य, बजेट र समयसीमा पठाउनुहोस् — ')+'sandeshneupane2055@gmail.com')
  if(intents[1][0].test(q))return [facts[6]]
+ const skills=/skill|expertise|osaa|taido|taito|सीप|दक्षता|what can (he|you|sandesh) do\??$/.test(q)
+ const tools=/tools?|technolog|stack|työkal|teknolog|उपकरण|प्रविधि/.test(q)
+ if(skills||tools){
+  lastCase=null
+  const capability=[skillCopy[replyLang][0],'',pick(
+   'Sandesh builds AI assistants that answer questions from company documents, automates design workflows and develops computer vision systems. His thesis turned Figma designs into WordPress blocks.',
+   'Sandesh rakentaa tekoälyavustajia, automatisoi suunnittelutyötä ja kehittää konenäköä. Opinnäytetyössään hän muunsi Figma-suunnitelmia WordPress-lohkoiksi.',
+   'सन्देशले एआई सहायक र कम्प्युटर भिजन प्रणाली बनाउनुहुन्छ। उहाँले शोधमा फिग्मा डिजाइनलाई वर्डप्रेस ब्लकमा बदल्ने काम स्वचालित गर्नुभयो।'),'about']
+  return skills?(tools?[capability,facts[3]]:[capability]):[facts[3]]
+ }
  if(lastCase && /example|proof|similar|project|esimerk|näyttö|उदाहरण|प्रमाण/.test(q))return [facts[lastCase[1]]]
  if(lastCase && /start|next|begin|aloit|seuraav|सुरु|अब के/.test(q))return info(6,pick('Send one example of your current process and the outcome you want.','Lähetä esimerkki nykyisestä prosessista ja toivottu tulos.','अहिलेको प्रक्रियाको उदाहरण र चाहेको नतिजा पठाउनुहोस्।')+' '+facts[6][2])
  if(/electric sunset|target events|festival|festivaali|महोत्सव/.test(q))return [facts[16]];const org=roles.findIndex(([name])=>q.includes(name.toLowerCase().split(/ |-/)[0])&&!/^(city|savonia|university)/i.test(name))
@@ -75,8 +89,8 @@ log.insertBefore(suggestion,log.querySelector('button'))
 function detect(raw){
  const q=raw.toLowerCase()
  if(/[ऀ-ॿ]/.test(q))return 'ne'
- if(/[äö]|\b(moi|hei|miten|mita|kuka|missä|mitka|kuinka|onko|kerro|voiko|voisitko|haluan|anna|yrity|paljon|osaaminen|opinnot|koulutus|yhteys|kokemus|suomi|hinta|tarvitsen|osaat|miten)/.test(q))return 'fi'
- if(/\b(hi|hello|who|what|how|where|why|can|does|tell|which|business|example|contact|help|i|my|his|skills|about|experience|pricing|projects)\b/.test(q))return 'en'
+ if(/[äö]|\b(moi|hei|miten|mita|kuka|missä|mitka|kuinka|onko|kerro|voiko|voisitko|haluan|anna|yrity|paljon|osaaminen|taidot|taito|opinnot|koulutus|yhteys|kokemus|suomi|hinta|tarvitsen|osaat|miten)/.test(q))return 'fi'
+ if(/\b(hi|hello|who|what|how|where|why|can|does|tell|which|business|example|contact|help|i|my|his|skills|tools|about|experience|pricing|projects)\b/.test(q))return 'en'
  return lastCase?replyLang:lang
 }
 

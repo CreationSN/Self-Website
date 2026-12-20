@@ -12,8 +12,17 @@ facts.push([title,tags,desc.replace(/^I /,'Sandesh can '),'work'])
 })
 facts.push(['Business growth','business businesses grow help services value company startups clients benefit revenue','Sandesh can help businesses capture enquiries with simpler websites, answer buyer questions with AI grounded in company resources, and automate manual tasks. For example, his Bato project connected event registration and Stripe payments.','work'])
 $('#research p').textContent=facts[4][2]
-for(const i of [1,3,2,5])$('#bio').innerHTML+='<div><b>'+facts[i][0]+'</b><p>'+facts[i][2].replace('He earned','I earned').replace('His tools','My tools').replace('His native','My native').replace('He uses','I use').replace('speaks','speak').replace('His training','My training')+'</p></div>'
-localFacts();roles.forEach(([org,job,date,place,detail,url],i)=>{
+localFacts()
+const skillCopy={
+ en:['Skills','I build AI assistants that search company documents, automate design handoffs and develop computer vision systems for robots.','Tools & technologies'],
+ fi:['Osaaminen','Rakennan yrityksen asiakirjoista tietoa hakevia tekoälyavustajia, automatisoin suunnitelmien muuntamista verkkosivuiksi ja kehitän robottien konenäköä.','Työkalut ja teknologiat'],
+ ne:['सीप','म कम्पनीका कागजातबाट उत्तर खोज्ने एआई सहायक बनाउँछु, डिजाइनलाई वेबसाइटमा बदल्ने काम स्वचालित गर्छु र रोबोटका लागि कम्प्युटर भिजन प्रणाली विकास गर्छु।','उपकरण र प्रविधि']
+}
+const [skillTitle,skillText,toolTitle]=skillCopy[lang]
+$('#bio').innerHTML='<div><b>'+skillTitle+'</b><p>'+skillText+'</p></div>'
+facts[3][0]=toolTitle
+for(const i of [3,1,2,5])$('#bio').innerHTML+='<div><b>'+facts[i][0]+'</b><p>'+facts[i][2].replace('He earned','I earned').replace('His tools','My tools').replace('His native','My native').replace('He uses','I use').replace('speaks','speak').replace('His training','My training')+'</p></div>'
+roles.forEach(([org,job,date,place,detail,url],i)=>{
 $('#jobs').innerHTML+=`<details open id="job${i}"><summary><time>${date}</time><b>${org}</b><span>${job}</span></summary><div>${place}<p>${detail}</p>${url?'<a href="'+url+'"> ↗</a>':''}</div></details>`
 facts.push([org,job+' '+date+' '+place+(i===2?' robotics robots computer vision':i===4?' rag thesis research':'')+(i===0?' now current currently today latest freelance':''),job+' at '+org+' ('+date+', '+place+'). '+detail,'job'+i])
 })
@@ -31,8 +40,21 @@ return s+(k<0?0:[3,2,1][k]*Math.log(1+docs.length/n))
 },0)})).sort((a,b)=>b.score-a.score).filter((r,i,a)=>r.score && r.score>=a[0].score*.76).slice(0,3).map(r=>facts[r.i])
 }
 const box=$('dialog'),log=$('#log'),input=$('input')
-document.querySelectorAll('.ask').forEach(b=>b.onclick=()=>box.showModal())
-$('.top button').onclick=()=>box.close()
+const launcher=$('.launcher')
+$('.launcher span').textContent=en?'Ask AI':fi?'Kysy tekoälyltä':'एआईलाई सोध्नुहोस्'
+box.setAttribute('aria-label',$('.top b').textContent)
+$('.top button').setAttribute('aria-label',en?'Close chat':fi?'Sulje keskustelu':'च्याट बन्द गर्नुहोस्')
+let opener
+document.querySelectorAll('.ask').forEach(b=>b.onclick=()=>{
+ opener=b
+ if(!box.open)box.show()
+ launcher.setAttribute('aria-expanded','true')
+ input.focus({preventScroll:true})
+})
+box.onclose=()=>launcher.setAttribute('aria-expanded','false')
+function dismissChat(){box.close();opener?.focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{if(box.open&&e.key==='Escape')dismissChat()})
+$('.top button').onclick=dismissChat
 log.onclick=e=>{if(e.target.closest('a'))box.close();if(e.target.matches('button')){input.value=e.target.textContent;$('form').requestSubmit()}}
 function message(t,cls=''){let p=document.createElement('p');p.className=cls;p.textContent=t;log.append(p);return p}
 $('form').onsubmit=async e=>{
