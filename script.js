@@ -22,8 +22,9 @@ const [skillTitle,skillText,toolTitle]=skillCopy[lang]
 $('#bio').innerHTML='<div><b>'+skillTitle+'</b><p>'+skillText+'</p></div>'
 facts[3][0]=toolTitle
 for(const i of [3,1,2,5])$('#bio').innerHTML+='<div><b>'+facts[i][0]+'</b><p>'+facts[i][2].replace('He earned','I earned').replace('His tools','My tools').replace('His native','My native').replace('He uses','I use').replace('speaks','speak').replace('His training','My training')+'</p></div>'
-roles.forEach(([org,job,date,place,detail,url],i)=>{
-$('#jobs').innerHTML+=`<details open id="job${i}"><summary><time>${date}</time><b>${org}</b><span>${job}</span></summary><div>${place}<p>${detail}</p>${url?'<a href="'+url+'"> ↗</a>':''}</div></details>`
+renderCareer()
+roles.forEach(([org,job,date,place,detail],i)=>{
+
 facts.push([org,job+' '+date+' '+place+(i===2?' robotics robots computer vision':i===4?' rag thesis research':'')+(i===0?' now current currently today latest freelance':''),job+' at '+org+' ('+date+', '+place+'). '+detail,'job'+i])
 })
 function reveal(){const el=document.getElementById(location.hash.slice(1));if(el?.matches('details')){el.open=true;el.scrollIntoView()}}
@@ -130,7 +131,7 @@ function filterJobs(index){
  const query=searchBox.value.trim().toLowerCase().split(/\s+/)
  let visible=0
  timeline.forEach((row,i)=>{
- const text=[...roles[i],...localized.en[15+i],...localized.fi[15+i],...localized.ne[15+i]].join(' ').toLowerCase()
+ const text=[...roles[i],roleTools[i],...Object.values(contributions).flatMap(rows=>rows[i]),...localized.en[15+i],...localized.fi[15+i],...localized.ne[15+i]].join(' ').toLowerCase()
  row.hidden=(!filtered&&!expanded&&i>=previewSize)||!!((index&&!membership[i].includes(String(index)))||!query.every(term=>text.includes(term)))
  if(!row.hidden)visible++
  })

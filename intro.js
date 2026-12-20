@@ -80,5 +80,5 @@ if(!reduced && 'IntersectionObserver' in window){
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(e.isIntersecting){e.target.classList.add('arrive');io.unobserve(e.target)}
  }))
- document.querySelectorAll('article,#research,#bio>div').forEach(el=>io.observe(el))
+ document.querySelectorAll('article,#research,#bio>div,#story,#process li,#soft li,footer,#jobs details').forEach(el=>io.observe(el))
 }

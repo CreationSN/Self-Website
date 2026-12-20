@@ -117,3 +117,40 @@ h2{font-size:clamp(34px,4vw,52px);margin-bottom:30px;text-wrap:balance}
  #process li:before{position:absolute;left:0;top:17px}
  #process h4{margin:0 0 4px}
 }
+nav .social{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #8794ab55;background:var(--surface);border-radius:30px;font-weight:600}
+nav .social:hover{background:var(--ink);color:var(--surface)}
+nav{gap:10px}
+#work .lead,#story{font-size:clamp(18px,1.65vw,22px);line-height:1.55;max-width:760px;margin:-8px 0 32px}
+article>div:last-child{display:flex;flex-direction:column;flex:1}
+article{display:flex;flex-direction:column}
+article a{font-weight:600;margin-top:auto;border-top:1px solid #8794ab44;padding-top:16px}
+#process li:before{content:'';display:block;width:26px;height:3px;border-radius:4px;background:var(--blue)}
+#jobs details ul{padding-left:20px;max-width:720px;line-height:1.6}
+#jobs details li+li{margin-top:5px}
+#jobs details li::marker{color:var(--blue)}
+#jobs details p{font-size:15px;margin:6px 0;overflow-wrap:anywhere}
+#jobs details p b{color:var(--ink);display:inline-block;min-width:84px;margin-right:8px}
+#jobs details a{display:inline-block;margin-top:10px;font-weight:600}
+#soft{border:0}
+#soft ul{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#soft li{padding:24px;border-radius:20px;background:var(--surface);border:1px solid #8794ab33}
+#soft b{font-size:20px}
+#soft li p{font-size:16px;margin-bottom:0}
+footer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;padding:clamp(24px,5vw,64px);border:0;border-radius:32px;background:radial-gradient(ellipse at top right,#194a9b,transparent 65%),#0a1429;color:white;margin-bottom:100px}
+footer h2{margin:0 0 18px;max-width:640px}
+footer p{color:#d8e6ff;margin:0;max-width:490px}
+footer a{color:white;margin:0}
+footer .primary{background:white;color:#102144;padding:15px 24px;justify-self:start}
+footer .primary:hover{color:#102144;background:#deebff}
+.signature{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #ffffff44;padding-top:22px;font-size:14px;color:#cbd9ee}
+.signature a:hover{color:white;text-decoration:underline}
+@media(max-width:800px){#soft ul,footer{grid-template-columns:1fr}#soft ul{gap:12px}#soft li{padding:20px}footer{gap:22px}}
+@media(max-width:560px){
+ nav{gap:5px;width:94%}nav .social{padding:0 9px;font-size:13px}nav select{padding:3px}
+ #process li{padding-left:0}#process li:before{position:static;margin-bottom:10px}
+ #jobs details p b{min-width:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #jobs .arrive,#soft .arrive,#process .arrive{animation:gentle .45s ease-out both}
+ @keyframes gentle{from{opacity:.36;translate:0 10px}to{opacity:1;translate:0 0}}
+}

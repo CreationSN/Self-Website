@@ -55,13 +55,22 @@ function respond(raw){const facts=localized[replyLang=detect(raw)]||windowFacts;
  const reference=(id,facts)=>pick('Relevant work','Esimerkki','सम्बन्धित काम')+' — '+facts[id][2]
  if(/infotron|icica|ict4sd|publication|papers|julkaisu|प्रकाशन/.test(q))return [facts[4]];if(!q||/password|private address|secret|salasana|पासवर्ड/.test(q))return []
  if(/^(hi|hello|hey|moi|hei|नमस्ते)[!. ]*$/.test(q))return info(0,facts[0][2]+' '+pick('What would you like to build?','Mitä haluaisit rakentaa?','तपाईं के बनाउन चाहनुहुन्छ?'))
- if(/electric sunset|target events/.test(q))return [facts[16]];if(intents[0][0].test(q))return info(6,pick('Rates and availability are not listed. Send your goal, budget and timeline to ','Hintoja tai saatavuutta ei ole ilmoitettu. Lähetä tavoite, budjetti ja aikataulu osoitteeseen ','शुल्क र उपलब्धता यहाँ उल्लेख छैन। लक्ष्य, बजेट र समयसीमा पठाउनुहोस् — ')+'sandeshneupane2055@gmail.com')
+ if(intents[0][0].test(q))return info(6,pick('Rates and availability are not listed. Send your goal, budget and timeline to ','Hintoja tai saatavuutta ei ole ilmoitettu. Lähetä tavoite, budjetti ja aikataulu osoitteeseen ','शुल्क र उपलब्धता यहाँ उल्लेख छैन। लक्ष्य, बजेट र समयसीमा पठाउनुहोस् — ')+'sandeshneupane2055@gmail.com')
  if(intents[1][0].test(q))return [facts[6]]
  if(/how (?:does he|do you|does sandesh) (?:work|approach|manage|start|run)|project (?:steps|process|workflow)|how (?:would|will) we start|työvaihe|työskente|projektin vaiheet|कसरी काम|कामका चरण/.test(q)){
   return [[pick('How I work','Näin työskentelen','म कसरी काम गर्छु'),'',pick(
    'First, agree on one outcome. Then Sandesh builds a small prototype, tests it with your team and connects it to your tools. Feedback guides the next improvements.',
    'Ensin sovitaan tavoite. Sandesh rakentaa prototyypin, testaa sen tiiminne kanssa ja liittää ratkaisun työkaluihinne. Palaute ohjaa parannuksia.',
    'पहिले लक्ष्य तय गरिन्छ। त्यसपछि सन्देशले नमुना बनाएर तपाईंको टोलीसँग परीक्षण गर्नुहुन्छ, उपकरणसँग जोड्नुहुन्छ र प्रतिक्रियाका आधारमा सुधार गर्नुहुन्छ।'),'process']]
+ }
+ const copy=profileCopy[replyLang]
+ if(/soft skills?|teamwork|leadership|yhteistyö|vuorovaikutus|सहकार्य|नेतृत्व/.test(q))return [[copy.soft,'',copy.intro+'\n\n'+copy.points.join('\n'),'soft']]
+ if(/\bstory\b|journey|tarina|कथा|यात्रा/.test(q))return [[facts[0][0],'',copy.story,'about']]
+ const roleIndex=roles.findIndex(([org])=>q.includes(org.toLowerCase().split(' ')[0])&&!/^(city|university)/i.test(org))
+ const roleId=/electric sunset/.test(q)?1:/figma|thesis|opinnäyte|शोध/.test(q)?4:/turku|tron 1b/.test(q)?2:/kuopio city|city of kuopio/.test(q)?9:/science club/.test(q)?12:roleIndex
+ if(roleId>=0 && /skills?|tools?|stack|technolog|työkal|taito|सीप|उपकरण/.test(q)){
+  const [a,b,skills]=contributions[replyLang][roleId]
+  return info(15+roleId,[a,b,roleTools[roleId],skills].filter(Boolean).join('\n'))
  }
  const skills=/skill|expertise|osaa|taido|taito|सीप|दक्षता|what can (he|you|sandesh) do\??$/.test(q)
  const tools=/tools?|technolog|stack|työkal|teknolog|उपकरण|प्रविधि/.test(q)
