@@ -101,3 +101,15 @@ if(!en){
 }
 document.querySelector('[property="og:title"]').content=document.title
 document.querySelector('[property="og:description"]').content=document.querySelector('meta[name="description"]').content
+
+const processCopy={
+ fi:['Näin työskentelen','Tavoite','Käymme läpi yhden työtehtävän ja sovimme, mitä parannamme. Tavoite voi olla esimerkiksi käsin tehtävien korjausten vähentäminen.',
+ 'Prototyyppi','Rakennan tiiminne esimerkin pohjalta pienen toimivan version, jota pääsette kokeilemaan.',
+ 'Yhteinen testaus','Vertaamme tuloksia nykyiseen työtapaan ja selvitämme, missä tarvitaan ihmisen tarkistusta.',
+ 'Käyttöönotto','Liitän ratkaisun työkaluihinne, opastan tiimiä ja parannan toteutusta palautteen perusteella.'],
+ ne:['म कसरी काम गर्छु','लक्ष्य तय गर्ने','हामी एउटा कामको प्रक्रिया हेर्छौँ र सफलता कसरी मापन गर्ने तय गर्छौँ। उदाहरणका लागि, हातैले गर्नुपर्ने सुधार घटाउने।',
+ 'नमुना बनाउने','तपाईंको टोलीको वास्तविक उदाहरण लिएर म परीक्षण गर्न मिल्ने सानो नमुना बनाउँछु।',
+ 'सँगै परीक्षण गर्ने','हामी नतिजालाई हालको कामसँग तुलना गर्छौँ र कहाँ मानवीय जाँच चाहिन्छ भनेर हेर्छौँ।',
+ 'प्रयोग र सुधार','म समाधानलाई तपाईंका उपकरणसँग जोड्छु, टोलीलाई चलाउन सिकाउँछु र प्रतिक्रियाका आधारमा सुधार गर्छु।']
+}
+if(!en)document.querySelectorAll('#process h3,#process h4,#process p').forEach((el,i)=>el.textContent=processCopy[lang][i])
