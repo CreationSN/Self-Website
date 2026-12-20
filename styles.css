@@ -50,3 +50,12 @@ details[open] div,dialog[open]{animation:appear .28s both}
 @media(max-width:450px){.a1 strong{padding:9px;font-size:13px}.a1{gap:5px}.art{height:194px}}
 #research div{padding:26px 0;border-top:1px solid #ffffff44}#research small{color:#c3d6ff}h4{font-size:clamp(21px,2vw,28px);line-height:1.2;max-width:760px;margin:12px 0;letter-spacing:-.02em}#research p{margin-bottom:10px}
 details[open] b{color:inherit}details div p{font-size:16px;margin:6px 0 12px}details div{font-size:14px;color:var(--muted)}
+.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 26px}
+.filters div{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-bottom:6px}
+.filters button{padding:10px 16px;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid #8794ab66;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--blue);color:var(--surface);border-color:transparent}
+.filters input{flex:1 1 270px;max-width:480px;min-height:46px}
+.filters output{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.filters .reset{background:none;color:var(--blue);border:none}
+#jobs [hidden],.filters [hidden]{display:none}
+@media(max-width:500px){.filters button{font-size:13px;padding:8px 12px}.filters input{width:100%;flex-basis:100%}}

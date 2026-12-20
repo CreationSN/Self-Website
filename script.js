@@ -76,3 +76,43 @@ papers.forEach(([title,date,summary],i)=>{
 })
 facts[4][2]=papers.map(([title,date])=>title+' — '+date).join('\n\n')
 
+// Scope the controls to the career timeline. A role can belong to multiple disciplines.
+const categories=[
+ ['All','AI & research','Web development','Design','Marketing','Project management'],
+ ['Kaikki','Tekoäly ja tutkimus','Verkkokehitys','Suunnittelu','Markkinointi','Projektinhallinta'],
+ ['सबै','एआई र अनुसन्धान','वेब विकास','डिजाइन','मार्केटिङ','परियोजना व्यवस्थापन']
+][localeIndex]
+const membership=['23','4','1','1','12','25','2','235','2','34','2','23','34','23','34','34','3']
+const controls=document.createElement('div')
+controls.className='filters'
+const hint=['Search roles, companies or skills','Hae tehtävää, yritystä tai taitoa','पद, कम्पनी वा सीप खोज्नुहोस्'][localeIndex]
+const clearLabel=['Clear filters','Tyhjennä suodattimet','फिल्टर हटाउनुहोस्'][localeIndex]
+controls.innerHTML='<div role="group" aria-label="'+$('#experience h2').textContent+'">'+categories.map((c,i)=>'<button aria-pressed="'+(i===0)+'">'+c+'</button>').join('')+'</div><input type="search" aria-label="'+hint+'" placeholder="'+hint+'"><output aria-live="polite"></output><button type="button" class="reset">'+clearLabel+'</button>'
+$('#jobs').before(controls)
+const searchBox=controls.querySelector('input'),categoryButtons=[...controls.querySelectorAll('[role=group] button')]
+const timeline=[...document.querySelectorAll('#jobs details')]
+let activeCategory=0
+function filterJobs(index){
+ activeCategory=index
+ categoryButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+ const query=searchBox.value.trim().toLowerCase().split(/\s+/)
+ let visible=0
+ timeline.forEach((row,i)=>{
+ const text=[...roles[i],...localized.en[15+i],...localized.fi[15+i],...localized.ne[15+i]].join(' ').toLowerCase()
+ row.hidden=!!((index&&!membership[i].includes(String(index)))||!query.every(term=>text.includes(term)))
+ if(!row.hidden)visible++
+ })
+ controls.querySelector('output').textContent=visible?visible+' / '+timeline.length:['No matching roles','Ei hakutuloksia','कुनै नतिजा भेटिएन'][localeIndex]
+ controls.querySelector('.reset').hidden=!index&&!searchBox.value
+}
+categoryButtons.forEach((button,i)=>button.onclick=()=>filterJobs(i))
+searchBox.oninput=()=>filterJobs(activeCategory)
+function resetJobs(){searchBox.value='';filterJobs(0)}
+controls.querySelector('.reset').onclick=()=>{resetJobs();searchBox.focus()}
+resetJobs()
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#job"]')
+ if(link){resetJobs();requestAnimationFrame(reveal)}
+},true)
+addEventListener('hashchange',()=>{if(/^#job\d+$/.test(location.hash)){resetJobs();reveal()}})
+
