@@ -91,15 +91,25 @@ controls.innerHTML='<div role="group" aria-label="'+$('#experience h2').textCont
 $('#jobs').before(controls)
 const searchBox=controls.querySelector('input'),categoryButtons=[...controls.querySelectorAll('[role=group] button')]
 const timeline=[...document.querySelectorAll('#jobs details')]
-let activeCategory=0
+const more=document.createElement('button')
+more.setAttribute('aria-controls','jobs')
+more.style.marginTop='22px'
+$('#jobs').after(more)
+let activeCategory=0,expanded=false
+const previewSize=5
 function filterJobs(index){
  activeCategory=index
+ const filtered=!!index||!!searchBox.value.trim()
+ if(filtered)expanded=false
+ more.hidden=filtered||timeline.length<=previewSize
+ more.setAttribute('aria-expanded',String(expanded))
+ more.textContent=(expanded?['Show less','Näytä vähemmän','कम देखाउनुहोस्']:['Show more','Näytä lisää','थप देखाउनुहोस्'])[localeIndex]
  categoryButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
  const query=searchBox.value.trim().toLowerCase().split(/\s+/)
  let visible=0
  timeline.forEach((row,i)=>{
  const text=[...roles[i],...localized.en[15+i],...localized.fi[15+i],...localized.ne[15+i]].join(' ').toLowerCase()
- row.hidden=!!((index&&!membership[i].includes(String(index)))||!query.every(term=>text.includes(term)))
+ row.hidden=(!filtered&&!expanded&&i>=previewSize)||!!((index&&!membership[i].includes(String(index)))||!query.every(term=>text.includes(term)))
  if(!row.hidden)visible++
  })
  controls.querySelector('output').textContent=visible?visible+' / '+timeline.length:['No matching roles','Ei hakutuloksia','कुनै नतिजा भेटिएन'][localeIndex]
@@ -107,12 +117,22 @@ function filterJobs(index){
 }
 categoryButtons.forEach((button,i)=>button.onclick=()=>filterJobs(i))
 searchBox.oninput=()=>filterJobs(activeCategory)
-function resetJobs(){searchBox.value='';filterJobs(0)}
+more.onclick=()=>{
+ expanded=!expanded
+ filterJobs(0)
+ if(expanded)timeline[previewSize].querySelector('summary').focus()
+ else {controls.scrollIntoView();categoryButtons[0].focus({preventScroll:true})}
+}
+function resetJobs(target=''){
+ expanded=timeline.findIndex(row=>'#'+row.id===target)>=previewSize
+ searchBox.value=''
+ filterJobs(0)
+}
 controls.querySelector('.reset').onclick=()=>{resetJobs();searchBox.focus()}
-resetJobs()
+resetJobs(location.hash)
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#job"]')
- if(link){resetJobs();requestAnimationFrame(reveal)}
+ if(link){resetJobs(link.hash);requestAnimationFrame(reveal)}
 },true)
-addEventListener('hashchange',()=>{if(/^#job\d+$/.test(location.hash)){resetJobs();reveal()}})
+addEventListener('hashchange',()=>{if(/^#job\d+$/.test(location.hash)){resetJobs(location.hash);reveal()}})
 
