@@ -4,10 +4,10 @@ select.value=lang;select.onchange=()=>location.search='?lang='+select.value
 document.documentElement.lang=lang
 const fallback=en?'':fi?'Tietoa ei löydy portfoliosta. Ota yhteyttä Sandeshiin.':'यो जानकारी पोर्टफोलियोमा छैन। सन्देशलाई सम्पर्क गर्नुहोस्।'
 const viewLabel=en?'View work':fi?'Katso työ':'काम हेर्नुहोस्'
-const ui=fi?`Työt|Kokemus|Tietoa|Yhteys ↗|✦ Kysy|Kuopio, Suomi|WordPress- ja tekoälykehittäjä|Teen Figma-suunnitelmista räätälöityjä WordPress-sivustoja ja rakennan tekoälyavustajia, jotka vastaavat asiakkaiden kysymyksiin yrityksesi omien ohjeiden ja tuotetietojen pohjalta.|Palvelut ↓|✦ Kysy minusta|01 / Palvelut|Miten voin auttaa|Somekampanjat ↗|Tutkimus|Lue opinnäytetyö ↗|02 / Ura|Työkokemus|03 / Tausta|Tietoa minusta|04 / Yhteys|Kasvatetaan yritystäsi|Kerro, missä asiakkaasi tarvitsevat apua tai mikä vie tiimiltäsi eniten aikaa.|Takaisin ylös ↑|✦ Kysy Sandeshista|Vastaukset perustuvat portfolioon. Mitä haluaisit tietää?|Mitä hän tekee nyt?|Kerro robotiikasta|Miten hän käytti RAG-tekniikkaa?|Kirjoita kysymys…`:`काम|अनुभव|परिचय|सम्पर्क ↗|✦ सोध्नुहोस्|कुओपियो, फिनल्यान्ड|वर्डप्रेस र एआई विकासकर्ता|म Figma डिजाइनलाई तपाईंको आवश्यकता अनुसार वर्डप्रेस वेबसाइटमा बदल्छु र तपाईंका निर्देशिका र उत्पादन विवरणबाट ग्राहकका प्रश्नको जवाफ दिने एआई सहायक बनाउँछु।|सेवाहरू ↓|✦ मेरो बारेमा सोध्नुहोस्|०१ / व्यावसायिक सेवा|म कसरी सघाउन सक्छु|सामाजिक सञ्जाल अभियान ↗|अनुसन्धान|शोधपत्र पढ्नुहोस् ↗|०२ / करियर|कार्य अनुभव|०३ / पृष्ठभूमि|मेरो परिचय|०४ / सम्पर्क|तपाईंको व्यवसाय बढाऔँ|ग्राहक कहाँ अलमलिन्छन् वा टोलीको समय कुन काममा जान्छ, मलाई बताउनुहोस्।|माथि जानुहोस् ↑|✦ सन्देशको बारेमा सोध्नुहोस्|उत्तरहरू पोर्टफोलियोमा आधारित छन्। के जान्न चाहनुहुन्छ?|अहिले के काम गर्नुहुन्छ?|रोबोटिक्सको अनुभव बताउनुहोस्|RAG कसरी प्रयोग गर्नुभयो?|प्रश्न लेख्नुहोस्…`
+const ui=fi?`Työt|Kokemus|Tietoa|Yhteys ↗|✦ Kysy|Kuopio, Suomi|Tekoäly- ja ohjelmistokehittäjä|Rakennan tekoälyagentteja, tietoa hakevia RAG-järjestelmiä ja älykästä automaatiota. Yhdistän Pythonin, full-stack-kehityksen ja soveltavan tekoälytutkimuksen yritysten käytännön tarpeisiin.|Palvelut ↓|✦ Kysy minusta|01 / Palvelut|Miten voin auttaa|Somekampanjat ↗|Tutkimus|Lue opinnäytetyö ↗|02 / Ura|Työkokemus|03 / Tausta|Tietoa minusta|04 / Yhteys|Kasvatetaan yritystäsi|Kerro, missä asiakkaasi tarvitsevat apua tai mikä vie tiimiltäsi eniten aikaa.|Takaisin ylös ↑|✦ Kysy Sandeshista|Vastaukset perustuvat portfolioon. Mitä haluaisit tietää?|Mitä hän tekee nyt?|Kerro robotiikasta|Miten hän käytti RAG-tekniikkaa?|Kirjoita kysymys…`:`काम|अनुभव|परिचय|सम्पर्क ↗|✦ सोध्नुहोस्|कुओपियो, फिनल्यान्ड|एआई र सफ्टवेयर विकासकर्ता|म एआई एजेन्ट, स्रोतबाट जानकारी खोजेर जवाफ दिने RAG प्रणाली र बुद्धिमान स्वचालन बनाउँछु। पाइथन, फुल स्ट्याक विकास र एआई अनुसन्धानबाट व्यवसायका समस्या समाधान गर्छु।|सेवाहरू ↓|✦ मेरो बारेमा सोध्नुहोस्|०१ / व्यावसायिक सेवा|म कसरी सघाउन सक्छु|सामाजिक सञ्जाल अभियान ↗|अनुसन्धान|शोधपत्र पढ्नुहोस् ↗|०२ / करियर|कार्य अनुभव|०३ / पृष्ठभूमि|मेरो परिचय|०४ / सम्पर्क|तपाईंको व्यवसाय बढाऔँ|ग्राहक कहाँ अलमलिन्छन् वा टोलीको समय कुन काममा जान्छ, मलाई बताउनुहोस्।|माथि जानुहोस् ↑|✦ सन्देशको बारेमा सोध्नुहोस्|उत्तरहरू पोर्टफोलियोमा आधारित छन्। के जान्न चाहनुहुन्छ?|अहिले के काम गर्नुहुन्छ?|रोबोटिक्सको अनुभव बताउनुहोस्|RAG कसरी प्रयोग गर्नुभयो?|प्रश्न लेख्नुहोस्…`
 const jobs=fi?`WordPress-kehittäjä ja verkkosuunnittelija|Uudistaa sivuja, lomakkeita ja uudelleenohjauksia sekä parantaa mobiilikäyttöä.
-Digitaalisten alustojen ja markkinoinnin asiantuntija|Edistää festivaalien lipunmyyntiä somejulkaisuilla, verkkosivuilla ja kansainvälisillä kampanjoilla.
-Data-analytiikan tutkimusharjoittelija|Toteutti TRON 1B -robotille ihmisten tunnistuksen ja etäisyyden arvioinnin YOLO11n-mallilla ja RealSense D435i -kameralla. Kolme ROS-solmua toimii Jetson Orin NX -laitteella.
+Digitaalisten alustojen ja markkinoinnin asiantuntija|Edisti Electric Sunsetin lipunmyyntiä somejulkaisuilla, verkkosivuilla ja kansainvälisillä kampanjoilla.
+Data-analytiikan tutkimusharjoittelija|Toteutti TRON 1B -robotille ihmisten tunnistuksen ja etäisyyden arvioinnin YOLO11n-mallilla ja RealSense D435i -kameralla. Kolme ROS-solmua toimii Jetson Orin NX -laitteella. Rakensi myös Grafana-näkymät ja automaattiset palohälytykset sähköpostiin.
 Tekoälyagenttien kehittäjä|Rakensi Microsoft Copilot Studiolla Savo Info Agentin, joka vastaa opiskelijoiden kysymyksiin kursseista ja palveluista.
 Opinnäytetyön tekijä|Kehitti Figma-suunnitelmista WordPress-teemoja luovan järjestelmän. Python, LangChain, ChromaDB ja DeepSeek V3 tukevat 14 osiotyyppiä ja ACF-lohkoja.
 Verkkokehityksen projektipäällikkö|Johti startup-alustan, hallintapaneelin, tapahtumatyökalujen ja Stripe-maksujen toteutusta.
@@ -22,8 +22,8 @@ Johtava graafinen suunnittelija|Suunnitteli yrityksen palveluja ja töitä esitt
 Vanhempi graafinen suunnittelija|Kehitti visuaalisia konsepteja ja yhtenäisti somekampanjoiden ilmettä.
 Vanhempi graafinen suunnittelija|Suunnitteli kampanjoita ja infografiikkaa markkinointitiimin kanssa.
 Graafinen suunnittelija|Suunnitteli asiakkaiden logoja, esitteitä ja verkkografiikkaa.`:`वर्डप्रेस विकासकर्ता र वेब डिजाइनर|वेबसाइटका पृष्ठ, फारम र रिडाइरेक्ट सुधार्दै मोबाइलमा प्रयोग सहज बनाउनुहुन्छ।
-डिजिटल प्लेटफर्म र मार्केटिङ विशेषज्ञ|सामाजिक सञ्जाल, वेबसाइट र अन्तर्राष्ट्रिय अभियानमार्फत महोत्सवको टिकट बिक्री प्रवर्द्धन गर्नुहुन्छ।
-डेटा विश्लेषण अनुसन्धान प्रशिक्षार्थी|TRON 1B रोबोटमा YOLO11n र RealSense D435i प्रयोग गरेर मानिस चिन्ने र दूरी नाप्ने प्रणाली बनाउनुभयो। तीन ROS नोड Jetson Orin NX मा चलाउनुभयो।
+डिजिटल प्लेटफर्म र मार्केटिङ विशेषज्ञ|सामाजिक सञ्जाल, वेबसाइट र अन्तर्राष्ट्रिय अभियानमार्फत Electric Sunset को टिकट बिक्री प्रवर्द्धन गर्नुभयो।
+डेटा विश्लेषण अनुसन्धान प्रशिक्षार्थी|TRON 1B रोबोटमा YOLO11n र RealSense D435i प्रयोग गरेर मानिस चिन्ने र दूरी नाप्ने प्रणाली बनाउनुभयो। तीन ROS नोड Jetson Orin NX मा चलाउनुभयो। Grafana ड्यासबोर्ड र आगलागीको स्वचालित इमेल सूचना बनाउनुभयो।
 एआई एजेन्ट विकासकर्ता|Microsoft Copilot Studio मा विद्यार्थीलाई पाठ्यक्रम र सेवाबारे जानकारी दिने Savo Info Agent बनाउनुभयो।
 स्नातक शोधकर्ता|Python, LangChain, ChromaDB र DeepSeek V3 बाट Figma डिजाइनलाई १४ प्रकारका खण्ड र ACF ब्लकसहित वर्डप्रेस थिममा बदल्ने प्रणाली बनाउनुभयो।
 वेब विकास परियोजना प्रबन्धक|स्टार्टअप प्लेटफर्म, ड्यासबोर्ड, कार्यक्रम व्यवस्थापन र Stripe भुक्तानीको कामको नेतृत्व गर्नुभयो।
@@ -49,7 +49,7 @@ jobs.split('\n').forEach((line,i)=>{const r=roles[i];[r[1],r[4]]=line.split('|')
 }
 function localFacts(){
 if(en)return
-const lines=fi?`Profiili|Sandesh Neupane on Kuopiossa asuva WordPress- ja tekoälykehittäjä.
+const lines=fi?`Profiili|Sandesh Neupane on Kuopiossa asuva Tekoäly- ja ohjelmistokehittäjä.
 Koulutus|Tietotekniikan insinööri (AMK), Savonia 2023–2026. Tietojenkäsittely, Deep Boarding High School, Nepal 2019–2021.
 Kielet|Nepali on äidinkieli, englanti työkieli ja suomi alkeistasolla.
 Taidot|Python, FastAPI, LangChain, ChromaDB, OpenCV, ROS, Docker, JavaScript, WordPress, Figma ja Adobe Creative Suite.
@@ -58,7 +58,7 @@ Kurssit|Docker Foundations, Claude 101, Microsoft Copilot Studio, käyttöliitty
 Yhteys|Sähköposti on sandeshneupane2055@gmail.com.
 Nepsay Mart|Toteutti WooCommerce-kaupan ja somekampanjoita Australiassa.
 Projektit|Robotiikka, Figma-muunnin ja Savo Info Agent.
-Työkokemus|Graafista suunnittelua Nepalissa vuodesta 2021, verkkoprojekteja ja tekoälytutkimusta Suomessa.`:`परिचय|सन्देश न्यौपाने कुओपियो, फिनल्यान्डमा बस्ने वर्डप्रेस र एआई विकासकर्ता हुनुहुन्छ।
+Työkokemus|Graafista suunnittelua Nepalissa vuodesta 2021, verkkoprojekteja ja tekoälytutkimusta Suomessa.`:`परिचय|सन्देश न्यौपाने कुओपियो, फिनल्यान्डमा बस्ने एआई र सफ्टवेयर विकासकर्ता हुनुहुन्छ।
 शिक्षा|साभोनियाबाट सूचना प्रविधिमा इन्जिनियरिङ स्नातक (२०२३–२०२६)। दीप बोर्डिङ हाई स्कुल, नेपालमा कम्प्युटर विज्ञान (२०१९–२०२१)।
 भाषा|मातृभाषा नेपाली, कामकाजी अंग्रेजी र आधारभूत फिनिस।
 सीप|Python, FastAPI, LangChain, ChromaDB, OpenCV, ROS, Docker, JavaScript, WordPress, Figma र Adobe Creative Suite।
@@ -83,6 +83,7 @@ if(/opisk|koulutus|शिक्षा|पढ/i.test(q))return 'education'
 if(/sähkö|yhtey|सम्पर्क|इमेल/i.test(q))return 'contact'
 if(/kiel|भाषा/i.test(q))return 'languages';if(/taito|सीप/i.test(q))return 'skills';return q
 }
+
 
 
 

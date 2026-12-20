@@ -29,7 +29,7 @@ const windowFacts=facts;const cases=[
 const intents=[
 [/price|cost|budget|\brates?\b|salary|available|hinta|maksaa|palkka|मूल्य|शुल्क|तलब|खर्च/,6],
 [/contact|email|phone|reach|hire|linkedin|yhteys|yhteyt|puhel|sähkö|सम्पर्क|इमेल|फोन/,6],
-[/currently|\bnow\b|current job|today|nyt|tällä hetkellä|अहिले|हाल/,15,16],
+[/currently|\bnow\b|current job|current role|working at|working for|currently employed|today|nyt|tällä hetkellä|अहिले|हाल/,15],
 [/turku|robot|yolo|jetson|perception|रोबोट|टुर्कु/,17],
 [/figma|thesis|ahooy|opinnäy|शोधपत्र|फिग्मा/,19],
 [/research|paper|publication|infotron|tutkim|julkais|अनुसन्धान|प्रकाशन/,4],
@@ -49,13 +49,13 @@ function respond(raw){const facts=localized[replyLang=detect(raw)]||windowFacts;
  customAnswer=true
  const info=(id,content)=>[[facts[id][0], '',content,facts[id][3]]]
  const reference=(id,facts)=>pick('Relevant work','Esimerkki','सम्बन्धित काम')+' — '+facts[id][2]
- if(!q||/password|private address|secret|salasana|पासवर्ड/.test(q))return []
+ if(/infotron|icica|ict4sd|publication|papers|julkaisu|प्रकाशन/.test(q))return [facts[4]];if(!q||/password|private address|secret|salasana|पासवर्ड/.test(q))return []
  if(/^(hi|hello|hey|moi|hei|नमस्ते)[!. ]*$/.test(q))return info(0,facts[0][2]+' '+pick('What would you like to build?','Mitä haluaisit rakentaa?','तपाईं के बनाउन चाहनुहुन्छ?'))
- if(intents[0][0].test(q))return info(6,pick('Rates and availability are not listed. Send your goal, budget and timeline to ','Hintoja tai saatavuutta ei ole ilmoitettu. Lähetä tavoite, budjetti ja aikataulu osoitteeseen ','शुल्क र उपलब्धता यहाँ उल्लेख छैन। लक्ष्य, बजेट र समयसीमा पठाउनुहोस् — ')+'sandeshneupane2055@gmail.com')
+ if(/electric sunset|target events/.test(q))return [facts[16]];if(intents[0][0].test(q))return info(6,pick('Rates and availability are not listed. Send your goal, budget and timeline to ','Hintoja tai saatavuutta ei ole ilmoitettu. Lähetä tavoite, budjetti ja aikataulu osoitteeseen ','शुल्क र उपलब्धता यहाँ उल्लेख छैन। लक्ष्य, बजेट र समयसीमा पठाउनुहोस् — ')+'sandeshneupane2055@gmail.com')
  if(intents[1][0].test(q))return [facts[6]]
  if(lastCase && /example|proof|similar|project|esimerk|näyttö|उदाहरण|प्रमाण/.test(q))return [facts[lastCase[1]]]
  if(lastCase && /start|next|begin|aloit|seuraav|सुरु|अब के/.test(q))return info(6,pick('Send one example of your current process and the outcome you want.','Lähetä esimerkki nykyisestä prosessista ja toivottu tulos.','अहिलेको प्रक्रियाको उदाहरण र चाहेको नतिजा पठाउनुहोस्।')+' '+facts[6][2])
- const org=roles.findIndex(([name])=>q.includes(name.toLowerCase().split(/ |-/)[0])&&!/^(city|savonia|university)/i.test(name))
+ if(/electric sunset|target events|festival|festivaali|महोत्सव/.test(q))return [facts[16]];const org=roles.findIndex(([name])=>q.includes(name.toLowerCase().split(/ |-/)[0])&&!/^(city|savonia|university)/i.test(name))
  if(org>=0)return [facts[15+org]]
  const goal=cases.find(c=>c[0].test(q))
  if(goal && !/did |built|experience|teki|अनुभव/.test(q)){
@@ -79,3 +79,6 @@ function detect(raw){
  if(/\b(hi|hello|who|what|how|where|why|can|does|tell|which|business|example|contact|help|i|my|his|skills|about|experience|pricing|projects)\b/.test(q))return 'en'
  return lastCase?replyLang:lang
 }
+
+
+

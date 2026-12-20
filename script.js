@@ -5,7 +5,7 @@ const services=[
 ['Turn visits into enquiries','I design fast, mobile-friendly pages with a clear path from exploring your services to requesting a quote or booking a call.',8,'web design growth conversions website traffic seo marketing leads'],
 ['Make machines see','I prototype computer vision systems that detect people and measure distance on the device, even when cloud access is limited.',2,'vision robots robotics detection ai']
 ]
-translatePage();services.forEach(([title,desc,id,tags],i)=>{
+translatePage();if(!en)roles[1][2]=fi?"Kesäkuu 2026 – 1.10.2026":"जुन २०२६ – १ अक्टोबर २०२६";services.forEach(([title,desc,id,tags],i)=>{
 const [company,,,,example]=roles[id]
 $('#cards').innerHTML+=`<article><div class="art a${i}" aria-hidden="true">${['<em>Which plan fits my team?</em><em>✦ &nbsp; Let’s compare.</em>','<strong>Figma</strong> → <strong>WordPress</strong>','<strong>Get a quote ↗</strong>','<strong>◎</strong>'][i]}</div><div><h3>${title}</h3><p>${desc}</p><a href="#job${id}">${company} ↘</a></div></article>`
 facts.push([title,tags,desc.replace(/^I /,'Sandesh can '),'work'])
@@ -14,8 +14,8 @@ facts.push(['Business growth','business businesses grow help services value comp
 $('#research p').textContent=facts[4][2]
 for(const i of [1,3,2,5])$('#bio').innerHTML+='<div><b>'+facts[i][0]+'</b><p>'+facts[i][2].replace('He earned','I earned').replace('His tools','My tools').replace('His native','My native').replace('He uses','I use').replace('speaks','speak').replace('His training','My training')+'</p></div>'
 localFacts();roles.forEach(([org,job,date,place,detail,url],i)=>{
-$('#jobs').innerHTML+=`<details id="job${i}"><summary><time>${date}</time><b>${org}</b><span>${job}</span></summary><div>${place}<p>${detail}</p>${url?'<a href="'+url+'"> ↗</a>':''}</div></details>`
-facts.push([org,job+' '+date+' '+place+(i===2?' robotics robots computer vision':i===4?' rag thesis research':'')+(i<2?' now current currently today latest freelance':''),job+' at '+org+' ('+date+', '+place+'). '+detail,'job'+i])
+$('#jobs').innerHTML+=`<details open id="job${i}"><summary><time>${date}</time><b>${org}</b><span>${job}</span></summary><div>${place}<p>${detail}</p>${url?'<a href="'+url+'"> ↗</a>':''}</div></details>`
+facts.push([org,job+' '+date+' '+place+(i===2?' robotics robots computer vision':i===4?' rag thesis research':'')+(i===0?' now current currently today latest freelance':''),job+' at '+org+' ('+date+', '+place+'). '+detail,'job'+i])
 })
 function reveal(){const el=document.getElementById(location.hash.slice(1));if(el?.matches('details')){el.open=true;el.scrollIntoView()}}
 addEventListener('hashchange',reveal);reveal()
@@ -56,4 +56,23 @@ try{answer.textContent=await model.prompt(JSON.stringify({excerpts:matches.map(m
 }
 
 
+
+
+const papers=[
+ ['A generative AI pipeline for Converting Figma UI design to WordPress.', 'Savonia University of Applied Sciences · 4 May 2026',
+ ['My bachelor’s thesis for Ahooy Creative Oy turns Figma layouts into WordPress blocks using Python and retrieved documentation.','Opinnäytetyöni Ahooy Creative Oy:lle muuntaa Figma-suunnitelmat WordPress-lohkoiksi Pythonin ja haettujen ohjeiden avulla.','Ahooy Creative Oy का लागि मेरो स्नातक शोधले पाइथन र सन्दर्भ सामग्रीबाट Figma डिजाइनलाई वर्डप्रेस ब्लकमा बदल्छ।']],
+ ['Developing Automated Software Design using Agentic AI with RAG Frameworks','ICICA · Cambridge, UK · 27–29 Aug 2026',
+ ['This paper explores how AI agents retrieve technical documentation to automate software design.','Tutkimus käsittelee teknisiä ohjeita hakevien tekoälyagenttien käyttöä ohjelmistosuunnittelussa.','यस शोधमा एआई एजेन्टले प्राविधिक दस्तावेज खोजेर सफ्टवेयर डिजाइन स्वचालित गर्ने विधि समेटिएको छ।']],
+ ['INFOTRON: A Voice-Driven Personal AI Agentic System Built on Google-AI Studio','ICT4SD · Goa, India · 9–11 Jul 2026',
+ ['I built a personal AI agent in Google AI Studio that accepts spoken requests.','Rakensin Google AI Studiossa henkilökohtaisen tekoälyagentin, joka vastaanottaa puhekomentoja.','मैले Google AI Studio मा आवाजबाट निर्देशन लिने व्यक्तिगत एआई एजेन्ट बनाएँ।']]
+]
+const localeIndex=['en','fi','ne'].indexOf(lang)
+$('#research p').remove()
+papers.forEach(([title,date,summary],i)=>{
+ const entry=document.createElement('div')
+ entry.innerHTML='<small>'+date+'</small><h4>'+title+'</h4><p>'+summary[localeIndex]+'</p>'
+ if(i)entry.querySelector('p').textContent+=[' A book chapter is planned for Springer Nature’s LNNS series.',' Kirjan luku on suunnitteilla Springer Naturen LNNS-sarjaan.',' Springer Nature को LNNS शृङ्खलामा पुस्तक अध्यायका रूपमा प्रकाशन गर्ने योजना छ।'][localeIndex];if(!i)entry.append($('#research a'))
+ $('#research').append(entry)
+})
+facts[4][2]=papers.map(([title,date])=>title+' — '+date).join('\n\n')
 
