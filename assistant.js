@@ -1,0 +1,81 @@
+// Match a visitor's goal to a proposal, a verifiable reference and a discovery question.
+let replyLang=lang;const pick=(enText,fiText,neText)=>replyLang==='fi'?fiText:replyLang==='ne'?neText:enText
+const windowFacts=facts;const cases=[
+[/shop|store|e-?commerce|woo|retail|kaup|myymäl|पसल|स्टोर|व्यापारिक/,7,
+'For an online shop, start with the questions that delay a purchase. Sandesh could connect a WooCommerce assistant to product descriptions and shipping policies, then track how many shoppers reach checkout.',
+'Verkkokaupassa kannattaa aloittaa ostopäätöstä hidastavista kysymyksistä. Sandesh voi yhdistää WooCommerce-avustajan tuotetietoihin ja toimitusehtoihin ja seurata kassalle siirtymistä.',
+'अनलाइन पसलमा खरिद रोक्ने प्रश्नबाट सुरु गरौँ। सन्देशले WooCommerce सहायकलाई उत्पादन विवरण र ढुवानी नीतिसँग जोडेर कति ग्राहक भुक्तानीसम्म पुग्छन् हेर्न सक्नुहुन्छ।'],
+[/restaurant|hotel|bookings?|appointment|salon|clinic|ravintol|varau|hotell|रेस्टुर|रेष्टुर|होटल|बुकिङ|क्लिनिक/,20,
+'For bookings, Sandesh could put services, prices and available times on one mobile page. An assistant could answer routine questions and pass the visitor to your booking system. Measure completed reservations.',
+'Varauksia varten Sandesh voi koota hinnat, palvelut ja vapaat ajat yhdelle mobiilisivulle. Avustaja voi vastata kysymyksiin ja ohjata ajanvaraukseen. Seuratkaa vahvistettujen varausten määrää.',
+'बुकिङका लागि सन्देशले सेवा, मूल्य र उपलब्ध समय एउटै मोबाइल पृष्ठमा राख्न सक्नुहुन्छ। सहायकले प्रश्नको जवाफ दिएर बुकिङ प्रणालीमा पठाउन सक्छ। पूरा भएका बुकिङको संख्या हेर्नुहोस्।'],
+[/support|faq|chatbot|customer service|assistant|asiakaspalvel|avustaj|बोट|सहायक|ग्राहक सेवा/,18,
+'Sandesh could build a multilingual assistant that cites your approved guides and routes unanswered questions to a person. Start with your ten most common support requests and check the replies with your team.',
+'Sandesh voi rakentaa monikielisen avustajan, joka viittaa ohjeisiinne ja siirtää epäselvät kysymykset ihmiselle. Testatkaa ensin kymmenen yleisintä kysymystä tukitiimin kanssa.',
+'सन्देशले तपाईंका स्वीकृत निर्देशिका उद्धृत गर्ने बहुभाषी सहायक बनाउन सक्नुहुन्छ। जवाफ नभए टोलीसँग जोड्ने व्यवस्था राखेर पहिले दसवटा सामान्य प्रश्न परीक्षण गर्नुहोस्।'],
+[/automat|repetitive|manual|efficien|save time|automa|rutiin|sääst|समय|स्वचालित|दोहोर/,19,
+'Sandesh could map one repetitive task, connect the tools involved and keep a human review step. Compare time per task and corrections before expanding the automation.',
+'Sandesh voi kartoittaa yhden rutiinityön, yhdistää työkalut ja jättää tarkistuksen ihmiselle. Verratkaa työaikaa ja korjausten määrää ennen laajentamista.',
+'सन्देशले एउटा दोहोरिने काम छानेर उपकरणहरू जोड्न र अन्तिम जाँच मानिसले गर्ने व्यवस्था राख्न सक्नुहुन्छ। विस्तार गर्नुअघि समय र त्रुटि तुलना गर्नुहोस्।'],
+[/lead|enquir|conversion|website|traffic|sales|myynt|liid|verkkosivu|kotisivu|वेबसाइट|बिक्री|ग्राहक बढ/,23,
+'Sandesh could redesign one service page around a clear quote request, shorten the form and connect it to your team. Compare qualified enquiries per 100 visits before changing the rest of the site.',
+'Sandesh voi selkeyttää palvelusivun tarjouspyyntöä, lyhentää lomaketta ja ohjata tiedot tiimille. Verratkaa laadukkaita yhteydenottoja sataa käyntiä kohti.',
+'सन्देशले सेवाको पृष्ठमा मूल्य सोध्ने छोटो फारम राखेर टोलीसँग जोड्न सक्नुहुन्छ। परिवर्तनअघि र पछि हरेक सय भ्रमणमा आएका उपयोगी सोधपुछ तुलना गर्नुहोस्।'],
+[/business|grow|company|startup|help me|help us|yrity|kasv|liiketoim|व्यवसाय|बिजनेस|कारोबार/,20,
+'Sandesh builds websites, AI assistants and payment flows. Which would help most right now — more enquiries, fewer support emails or less manual work?',
+'Sandesh toteuttaa verkkosivuja, tekoälyavustajia ja maksuratkaisuja. Tarvitsetteko lisää yhteydenottoja, vähemmän tukiviestejä vai vähemmän käsityötä?',
+'सन्देश वेबसाइट, एआई सहायक र भुक्तानी प्रणाली बनाउनुहुन्छ। अहिले तपाईंलाई बढी सोधपुछ, कम ग्राहक सेवा इमेल वा कम दोहोरिने काममध्ये के चाहिएको छ?']
+]
+const intents=[
+[/price|cost|budget|\brates?\b|salary|available|hinta|maksaa|palkka|मूल्य|शुल्क|तलब|खर्च/,6],
+[/contact|email|phone|reach|hire|linkedin|yhteys|yhteyt|puhel|sähkö|सम्पर्क|इमेल|फोन/,6],
+[/currently|\bnow\b|current job|today|nyt|tällä hetkellä|अहिले|हाल/,15,16],
+[/turku|robot|yolo|jetson|perception|रोबोट|टुर्कु/,17],
+[/figma|thesis|ahooy|opinnäy|शोधपत्र|फिग्मा/,19],
+[/research|paper|publication|infotron|tutkim|julkais|अनुसन्धान|प्रकाशन/,4],
+[/sav[o] info|copilot|agentti|एजेन्ट/,18],
+[/education|stud|degree|graduat|college|opisk|koulutus|tutkinto|शिक्षा|पढ|अध्ययन/,1],
+[/languages?|speak|kiel|puhu|भाषा|बोल/,2],
+[/skill|tools|technolog|stack|expertise|osaa|taido|taito|työkal|सीप|प्रविधि|दक्षता/,3],
+[/career|experience|kokemu|työhist|अनुभव|करियर/,9,15,17],
+[/who|about (him|you|sandesh)|based|located|kuka|missä|asuu|को हु|को हो|परिचय|बस्नु/,0],
+[/\brag\b|langchain|deepseek|chroma/,19,4],
+[/wordpress|वर्डप्रेस/,15,19],
+[/projects?|portfolio|projekt|परियोजना/,8],
+[/\bai\b|tekoäly|एआई/,18,19]]
+let lastCase=null,customAnswer=false
+function respond(raw){const facts=localized[replyLang=detect(raw)]||windowFacts;
+ const q=raw.toLowerCase().trim()
+ customAnswer=true
+ const info=(id,content)=>[[facts[id][0], '',content,facts[id][3]]]
+ const reference=(id,facts)=>pick('Relevant work','Esimerkki','सम्बन्धित काम')+' — '+facts[id][2]
+ if(!q||/password|private address|secret|salasana|पासवर्ड/.test(q))return []
+ if(/^(hi|hello|hey|moi|hei|नमस्ते)[!. ]*$/.test(q))return info(0,facts[0][2]+' '+pick('What would you like to build?','Mitä haluaisit rakentaa?','तपाईं के बनाउन चाहनुहुन्छ?'))
+ if(intents[0][0].test(q))return info(6,pick('Rates and availability are not listed. Send your goal, budget and timeline to ','Hintoja tai saatavuutta ei ole ilmoitettu. Lähetä tavoite, budjetti ja aikataulu osoitteeseen ','शुल्क र उपलब्धता यहाँ उल्लेख छैन। लक्ष्य, बजेट र समयसीमा पठाउनुहोस् — ')+'sandeshneupane2055@gmail.com')
+ if(intents[1][0].test(q))return [facts[6]]
+ if(lastCase && /example|proof|similar|project|esimerk|näyttö|उदाहरण|प्रमाण/.test(q))return [facts[lastCase[1]]]
+ if(lastCase && /start|next|begin|aloit|seuraav|सुरु|अब के/.test(q))return info(6,pick('Send one example of your current process and the outcome you want.','Lähetä esimerkki nykyisestä prosessista ja toivottu tulos.','अहिलेको प्रक्रियाको उदाहरण र चाहेको नतिजा पठाउनुहोस्।')+' '+facts[6][2])
+ const org=roles.findIndex(([name])=>q.includes(name.toLowerCase().split(/ |-/)[0])&&!/^(city|savonia|university)/i.test(name))
+ if(org>=0)return [facts[15+org]]
+ const goal=cases.find(c=>c[0].test(q))
+ if(goal && !/did |built|experience|teki|अनुभव/.test(q)){
+ lastCase=goal
+ return info(goal[1],pick(...goal.slice(2))+'\n\n'+reference(goal[1],facts))
+ }
+ lastCase=null
+ const intent=intents.find(([pattern])=>pattern.test(q))
+ if(intent)return intent.slice(1).map(i=>facts[i])
+ customAnswer=false
+ return retrieve(raw).map(row=>facts[windowFacts.indexOf(row)])
+}
+const suggestion=document.createElement('button')
+suggestion.textContent=pick('How can AI help my business?','Miten tekoäly auttaa yritystäni?','एआईले मेरो व्यवसायलाई कसरी सघाउँछ?')
+log.insertBefore(suggestion,log.querySelector('button'))
+
+function detect(raw){
+ const q=raw.toLowerCase()
+ if(/[ऀ-ॿ]/.test(q))return 'ne'
+ if(/[äö]|\b(moi|hei|miten|mita|kuka|missä|mitka|kuinka|onko|kerro|voiko|voisitko|haluan|anna|yrity|paljon|osaaminen|opinnot|koulutus|yhteys|kokemus|suomi|hinta|tarvitsen|osaat|miten)/.test(q))return 'fi'
+ if(/\b(hi|hello|who|what|how|where|why|can|does|tell|which|business|example|contact|help|i|my|his|skills|about|experience|pricing|projects)\b/.test(q))return 'en'
+ return lastCase?replyLang:lang
+}

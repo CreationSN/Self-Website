@@ -1,0 +1,115 @@
+#loading-screen {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(135deg, #1a1a1a 0%, #000000 50%, #0a0a0a 100%);
+	z-index: 9999;
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+	animation: fillBackground 3s ease-out forwards;
+}
+
+#loading-screen.fade-out {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+@keyframes fillBackground {
+	0% {
+		background: linear-gradient(
+			135deg,
+			rgba(26, 26, 26, 0) 0%,
+			rgba(0, 0, 0, 0) 50%,
+			rgba(10, 10, 10, 0) 100%
+		);
+	}
+	50% {
+		background: linear-gradient(
+			135deg,
+			rgba(26, 26, 26, 0.5) 0%,
+			rgba(0, 0, 0, 0.5) 50%,
+			rgba(10, 10, 10, 0.5) 100%
+		);
+	}
+	100% {
+		background: linear-gradient(135deg, #1a1a1a 0%, #000000 50%, #0a0a0a 100%);
+	}
+}
+
+.loading-content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2rem;
+}
+
+.loading-text {
+	font-size: clamp(3rem, 12vw, 8rem);
+	font-weight: 900;
+	color: var(--text);
+	margin: 0;
+	letter-spacing: -0.02em;
+	text-align: center;
+	opacity: 1;
+	font-family: "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont,
+		"Segoe UI", sans-serif;
+	display: inline-block;
+	position: relative;
+}
+
+.loading-text::after {
+	content: "|";
+	position: absolute;
+	right: -0.5em;
+	animation: blink 0.8s infinite;
+	color: var(--primary);
+}
+
+@keyframes fadeInText {
+	from {
+		opacity: 0;
+		transform: scale(0.9) translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+
+@keyframes blink {
+	0%,
+	49% {
+		opacity: 1;
+	}
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+
+.loading-text.fade-out {
+	animation: fadeOutText 0.4s ease-in forwards;
+}
+
+@keyframes fadeOutText {
+	from {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+	to {
+		opacity: 0;
+		transform: scale(0.9) translateY(-20px);
+	}
+}
+
+
+#loading-screen{--text:#fff;--primary:#ff2b2f;background-color:#000}
+body.loading{background:#000;overflow:hidden}
+.loading main,.loading header{visibility:hidden}
+.loading-text{line-height:1.55}
+@media(prefers-reduced-motion:reduce){#loading-screen{display:none}}

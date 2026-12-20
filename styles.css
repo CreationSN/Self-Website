@@ -7,3 +7,44 @@ dialog{border:none;border-radius:24px;width:min(94%,480px);padding:24px;color:in
 select{background:transparent;border:none;font:inherit;cursor:pointer;max-width:62px}html[lang=ne] :is(h1,h2,h3,small){letter-spacing:normal;line-height:1.35}html[lang=ne] h1{line-height:1;font-size:clamp(54px,7vw,98px);letter-spacing:-.06em}body{overflow-wrap:anywhere}summary>*{padding-right:10px}
 @media(max-width:600px){nav{gap:9px;font-size:13px}nav button{font-size:13px;padding:9px}nav a:nth-child(2){display:none}.actions{gap:6px}.actions>*{padding:12px 10px}}
 @media(max-width:370px){nav a:nth-child(3){display:none}}
+:root{--surface:#fff;--ink:#121522;--muted:#50586a;--paper:#f5f6fa;--accent:#164fd4}
+body{background:radial-gradient(ellipse 52% 650px at 85% 320px,#dbeaff,transparent),var(--paper);color:var(--ink);--blue:var(--accent)}
+header{background:color-mix(in srgb,var(--paper) 86%,transparent)}
+p,time,summary span,small{color:var(--muted)}
+.hero h3{color:var(--blue)}.hero h1{font-weight:750}
+figure img{border-radius:48% 48% 9% 9%;box-shadow:0 28px 65px -24px #123c7944;border:1px solid #fff9}
+figure svg{filter:drop-shadow(0 2px 6px #00276966)}
+article,dialog,#log p.user{box-shadow:0 12px 40px -20px #173a732a}
+article,dialog,input,select option{background:var(--surface);color:var(--ink)}
+select{color:inherit;min-height:44px}
+nav button,form button,.primary,#log p.user{background:var(--blue);color:var(--surface)}
+#log p{background:var(--paper)}#log{scrollbar-width:thin}#log button{text-align:left}
+.art{color:#141926;height:240px}.a3{color:#81ffec}
+.a1{background:linear-gradient(130deg,#252443,#4d388a);color:white;gap:14px}
+.a1 strong{background:#fff;color:#203373;font:600 16px/1.5 system-ui;width:auto;padding:17px}
+.a1 strong:before{display:block;content:"";width:64px;height:40px;margin:auto auto 9px;border-radius:4px;background:linear-gradient(90deg,#adc3ff 40%,transparent 40%),repeating-linear-gradient(#7866ee 0 5px,transparent 5px 10px)}
+.a1 strong:last-child:before{background:linear-gradient(#1b59ba 32%,transparent 32%),linear-gradient(90deg,#bfd7ff 46%,white 46% 54%,#7694ee 54%)}
+#research{background:linear-gradient(110deg,#08162e,#15316e);color:white;padding:clamp(24px,5vw,62px);border-radius:28px;position:relative;overflow:hidden}
+#research:before{content:"";position:absolute;right:-16%;inset-block:-40%;width:58%;border-radius:50%;background:repeating-radial-gradient(ellipse,#91bcff66 0 1px,transparent 2px 14px);transform:rotate(-30deg);mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+#research>*{position:relative}#research p{color:#e0eaff}#research a{color:white;text-decoration:underline}
+summary{min-height:78px}summary:hover b,details[open] b{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(prefers-color-scheme:dark){
+:root{--surface:#191d25;--paper:#0e1016;--ink:#f7f8ff;--muted:#bec5d2;--accent:#90bcff}
+body{background:radial-gradient(ellipse 50% 600px at 85% 320px,#10294a,transparent),var(--paper)}
+button{background:#20304a}details,section,header{border-color:#ffffff30}
+}
+@media(prefers-reduced-transparency:reduce){header{background:var(--paper)}}
+@media(prefers-reduced-motion:no-preference){
+.loading-complete .hero>div,.arrive{animation:appear .72s cubic-bezier(.2,.82,.22,1) both}
+.loading-complete figure{animation:appear .9s .09s both}
+.loading-complete figure path:first-child{stroke-dasharray:900;animation:draw 1.5s .55s both}
+.arrive em,.arrive strong{animation:appear .7s .2s both}.arrive em+em,.arrive strong+strong{animation-delay:.45s}
+button,a,article{transition:transform .28s,box-shadow .28s,background-color .28s}
+article:hover{transform:translateY(-5px);box-shadow:0 24px 60px -22px #143f792b}
+button:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px #1849a331}
+details[open] div,dialog[open]{animation:appear .28s both}
+}
+@keyframes appear{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@media(max-width:450px){.a1 strong{padding:9px;font-size:13px}.a1{gap:5px}.art{height:194px}}
