@@ -87,3 +87,17 @@ if(/kiel|भाषा/i.test(q))return 'languages';if(/taito|सीप/i.test(q)
 
 
 
+
+// Each language has a stable URL, independent of tracking parameters.
+const canonical=document.createElement('link')
+canonical.rel='canonical'
+canonical.href=document.querySelector('[hreflang="'+lang+'"]').href
+document.head.append(canonical)
+if(!en){
+ document.title=fi?'Sandesh Neupane | Tekoäly- ja ohjelmistokehittäjä Kuopiossa':'सन्देश न्यौपाने | एआई र सफ्टवेयर विकासकर्ता, फिनल्यान्ड'
+ document.querySelector('meta[name="description"]').content=fi?
+ 'Kehitän tekoälyagentteja, RAG-järjestelmiä ja Python-automaatioita asiakaspalveluun ja rutiinitöihin. Tutustu projekteihini ja tutkimukseeni.':
+ 'म ग्राहकका प्रश्नको जवाफ दिन र दोहोरिने काम घटाउन एआई एजेन्ट, RAG प्रणाली र पाइथनमा आधारित स्वचालन बनाउँछु। मेरा परियोजना र अनुसन्धान हेर्नुहोस्।'
+}
+document.querySelector('[property="og:title"]').content=document.title
+document.querySelector('[property="og:description"]').content=document.querySelector('meta[name="description"]').content

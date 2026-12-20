@@ -64,10 +64,16 @@ const finish=()=>{
   document.body.classList.add('loading-complete')
   document.querySelector('#loading-screen').style.display='none'
 }
-if(reduced || sessionStorage.getItem('switchLang'))finish()
+let switching=false
+try {
+ switching=sessionStorage.getItem('switchLang')==='1'
+ sessionStorage.removeItem('switchLang')
+ document.querySelector('select').addEventListener('change',()=>{
+   try { sessionStorage.setItem('switchLang','1') } catch {}
+ })
+} catch { /* Storage may be disabled. */ }
+if(reduced || switching)finish()
 else setTimeout(finish,8500)
-sessionStorage.removeItem('switchLang')
-document.querySelector('select').addEventListener('change',()=>sessionStorage.setItem('switchLang','1'))
 document.querySelector('#loading-screen').onclick=finish
 addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')finish()})
 if(!reduced && 'IntersectionObserver' in window){

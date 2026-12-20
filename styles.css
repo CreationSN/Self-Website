@@ -59,3 +59,19 @@ details[open] b{color:inherit}details div p{font-size:16px;margin:6px 0 12px}det
 .filters .reset{background:none;color:var(--blue);border:none}
 #jobs [hidden],.filters [hidden]{display:none}
 @media(max-width:500px){.filters button{font-size:13px;padding:8px 12px}.filters input{width:100%;flex-basis:100%}}
+
+/* Keep controls usable on narrow phones and short landscape screens. */
+summary>*{min-width:0;overflow-wrap:anywhere}
+summary b,summary time{padding-right:12px}
+footer a{overflow-wrap:anywhere;max-width:100%}
+dialog{max-height:92dvh}
+@media(max-width:800px){
+ nav button,nav select,.filters button,#log button,.top button,form button{min-height:44px}
+ footer a{margin-right:0;display:flex;align-items:center;min-height:44px}
+ .top{gap:6px;flex-wrap:nowrap}
+ dialog{padding:16px}
+}
+@media(max-height:500px){
+ dialog{padding:10px 16px}
+ #log{height:calc(92dvh - 124px);min-height:70px}
+}
