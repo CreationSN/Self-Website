@@ -214,7 +214,7 @@ function renderChapter(animate, orbs){
   var ch = chapters[idx];
   cinema.setAttribute("data-chapter", idx);
   charEl.setAttribute("data-chapter", idx);
-  el.label.textContent = (lang==="fi"?"Luku ":"Chapter ")+(idx+1)+" / 7 · "+ch.label[lang];
+  el.label.textContent = UI.chapter(idx+1);
   el.title.innerHTML = "";
   ch.title[lang].split(" ").forEach(function(word,wi){
     var s = document.createElement("span");
@@ -227,7 +227,7 @@ function renderChapter(animate, orbs){
     document.getElementById("jContact").hidden = idx !== chapters.length-1;
     el.copy.textContent = ch.copy[lang];
     el.exp.textContent = ch.exp[lang];
-    el.expHead.textContent = UI.expHead[lang];
+    el.expHead.textContent = ch.label[lang];
     el.skillsHead.textContent = UI.skillsHead[lang];
     el.chapterSkills.innerHTML = "";
     ch.skills[lang].forEach(function(s){
@@ -306,6 +306,13 @@ function arrive(i, orbs){
   renderChapter(true, orbs !== false);
 }
 function goTo(target, manual){
+  if(manual){
+    const top = document.querySelector("header").getBoundingClientRect().bottom + 12;
+    const gap = cinema.getBoundingClientRect().top - top;
+    if(gap < -1 && cinema.offsetHeight + top + 70 <= innerHeight){
+      window.scrollBy({top:gap, behavior:reducedJ ? "instant" : "smooth"});
+    }
+  }
 
   if(reducedJ || !playing || Math.abs(target-pos) < 0.001){
     walkOpacity = 0;

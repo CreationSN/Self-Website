@@ -52,7 +52,9 @@ document.querySelectorAll('.ask').forEach(b=>b.onclick=()=>{
 })
 box.onclose=()=>{launcher.setAttribute('aria-expanded',String(box.open));saveChat()}
 function dismissChat(){box.close();opener?.focus({preventScroll:true})}
-document.addEventListener('keydown',e=>{if(box.open&&e.key==='Escape')dismissChat()})
+document.addEventListener('keydown',e=>{
+ if(box.open && e.key==='Escape' && !document.body.classList.contains('loading'))dismissChat()
+})
 $('.top button').onclick=dismissChat
 log.onclick=e=>{if(e.target.closest('a'))box.close();if(e.target.matches('button')){input.value=e.target.textContent;$('#chat form').requestSubmit()}}
 function message(t,cls=''){let p=document.createElement('p');p.className=cls;p.textContent=t;log.append(p);return p}
