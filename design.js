@@ -32,12 +32,12 @@ var projects = {
   webfitlab: {
     title: {en:"WebFitLab", fi:"WebFitLab"},
     cat: {en:"Website checks as a PDF report", fi:"Verkkosivutarkistukset PDF-raporttina"},
-    brief: {en:"Website checks turned into a PDF report a site owner can actually read, share and act on.", fi:"Verkkosivutarkistukset muutettuna PDF-raportiksi, jonka sivuston omistaja voi oikeasti lukea, jakaa ja hyödyntää."},
-    role: {en:"Solo builder — product, checks and report generation.", fi:"Yksin rakentaja — tuote, tarkistukset ja raportin tuottaminen."},
+    brief: {en:"Sandesh built a full-stack tool that checks a website’s SEO and usability, compares pages and produces PDF reports for business and technical readers.", fi:"Sandesh rakensi full stack -sovelluksen, joka tarkistaa hakukoneoptimoinnin ja käytettävyyden, vertailee sivuja ja tuottaa PDF-raportteja yrityksille ja kehittäjille."},
+    role: {en:"Full-stack developer. I built the interface, page checks and PDF reports.", fi:"Full stack -kehittäjä. Rakensin käyttöliittymän, sivutarkistukset ja PDF-raportit."},
     problem: {en:"Website checks are scattered across tools and hard to share with a client or team. Raw scores do not tell an owner what to fix first.", fi:"Verkkosivutarkistukset ovat hajallaan eri työkaluissa ja vaikeita jakaa asiakkaalle tai tiimille. Raakapisteet eivät kerro omistajalle, mitä korjata ensin."},
     steps: {en:["I defined the checks that actually matter to a site owner.","I built the checking flow around those checks.","I turned the results into a clear PDF report.","I kept the whole flow simple enough to use in minutes."],
             fi:["Määrittelin tarkistukset, joilla on oikeasti merkitystä sivuston omistajalle.","Rakensin tarkistusprosessin niiden ympärille.","Muutin tulokset selkeäksi PDF-raportiksi.","Pidän koko prosessin niin yksinkertaisena, että sitä voi käyttää minuuteissa."]},
-    tools: {en:["Full-stack web development","PDF report generation"], fi:["Full stack -verkkokehitys","PDF-raporttien tuottaminen"]},
+    tools: {en:["Frontend · HTML, CSS, JavaScript","Backend · Cloudflare Workers","Database · Cloudflare D1","Hosting · Cloudflare Pages","Local preview · Python, FastAPI, ReportLab"], fi:["Käyttöliittymä · HTML, CSS, JavaScript","Palvelin · Cloudflare Workers","Tietokanta · Cloudflare D1","Julkaisu · Cloudflare Pages","Paikallinen versio · Python, FastAPI, ReportLab"]},
     skills: {en:["Product thinking","Report and information design","Shipping a tool end to end"],
              fi:["Tuoteajattelu","Raporttien ja tiedon suunnittelu","Työkalun julkaiseminen alusta loppuun"]},
     outcome: {en:"Live on the web and ready to try.", fi:"Julkaistu verkossa ja kokeiltavissa."},
@@ -52,7 +52,7 @@ var projects = {
     problem: {en:"Detecting and locating objects reliably in real time is hard when light and angles keep changing. A model that works in one frame can fail in the next.", fi:"Kohteiden luotettava tunnistaminen ja paikantaminen reaaliajassa on vaikeaa, kun valo ja kuvakulmat muuttuvat jatkuvasti. Malli, joka toimii yhdessä ruudussa, voi epäonnistua seuraavassa."},
     steps: {en:["I built the detection pipeline.","I ran it on images and video to see how it behaved.","I drew bounding boxes to verify the results visually.","I tuned the setup until the detections were stable."],
             fi:["Rakensin tunnistusputken.","Ajoin sitä kuvilla ja videolla nähdäkseni, miten se käyttäytyy.","Piirsin rajauslaatikot tulosten visuaalista tarkistamista varten.","Säädin asetuksia, kunnes tunnistukset olivat vakaita."]},
-    tools: {en:["Python","YOLO11n","ROS","RealSense","InfluxDB","Grafana"], fi:["Python","YOLO","OpenCV"]},
+    tools: {en:["Python","YOLO11n","ByteTrack","OpenCV","ROS Noetic","RealSense","InfluxDB","Grafana"], fi:["Python","YOLO11n","ByteTrack","OpenCV","ROS Noetic","RealSense","InfluxDB","Grafana"]},
     skills: {en:["Computer vision fundamentals","Model inference","Real-time processing","Debugging vision systems"],
              fi:["Konenäön perusteet","Mallien päättely (inference)","Reaaliaikainen käsittely","Konenäköjärjestelmien vianetsintä"]},
 outcome:{en:"I tested depth estimates on TRON, displayed live readings in Grafana and verified email alerts for fire and smoke.",fi:"Testasin etäisyysarvioita TRON-robotilla, näytin mittaukset Grafanassa ja varmistin palo- ja savuhälytykset sähköpostitse."}, gallery:true
@@ -97,6 +97,7 @@ outcome:{en:"I tested depth estimates on TRON, displayed live readings in Grafan
     outcome: {en:"An agent developed and refined over a year-long role at the university.", fi:"Agentti, jota kehitettiin ja hiottiin vuoden mittaisessa tehtävässä ammattikorkeakoulussa."}
   }
 };
+portfolioProjects=projects;
 var currentProject = null;
 var dialog = document.getElementById("projectDialog");
 

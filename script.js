@@ -65,15 +65,24 @@ log.querySelectorAll('[data-follow]').forEach(button=>button.remove())
 const matches=respond(q,choice)
 const answer=message(matches.length?matches.map(m=>m[2]).join('\n\n'):pick('I couldn’t find that in the portfolio. Please contact Sandesh directly.','Tietoa ei löydy portfoliosta. Ota yhteyttä Sandeshiin.','यो जानकारी पोर्टफोलियोमा छैन। सन्देशलाई सम्पर्क गर्नुहोस्।'))
 for(const [title,,,id] of matches.length?matches:[localized[replyLang][6]]){
-if(!id)continue;const link=document.createElement('a');link.textContent=title+' ↗';link.href='#'+id;link.onclick=()=>{if(location.hash===link.hash)reveal()};log.append(link)}
-if(nextTurn){
- const turn=nextTurn,button=document.createElement('button')
+if(!id)continue
+if(id.startsWith('case:')){
+ const project=document.querySelector('[data-project="'+id.slice(5)+'"]')
+ const open=document.createElement('button')
+ open.textContent=title+' ↗'
+ open.onclick=e=>{e.stopPropagation();dismissChat();project.click()}
+ log.append(open)
+ continue
+}
+const link=document.createElement('a');link.textContent=title+' ↗';link.href='#'+id;link.onclick=()=>{if(location.hash===link.hash)reveal()};log.append(link)}
+for(const turn of nextTurn?[nextTurn,...nextTurn.others||[]]:[]){
+ const button=document.createElement('button')
  button.type='button';button.dataset.follow=turn.id;button.textContent=turn.label
  button.onclick=e=>{e.stopPropagation();pendingChoice=turn;input.value=turn.label;$('#chat form').requestSubmit();input.focus()}
  log.append(button)
 }
-answer.scrollIntoView({block:'nearest'})
 log.scrollTop=log.scrollHeight
+if(answer.getBoundingClientRect().top<log.getBoundingClientRect().top)answer.scrollIntoView({block:'start'})
 // Use a readily available on-device model only. No prompts leave the browser.
 try{
 if(matches.length && replyLang==='en' && !customAnswer && await globalThis.LanguageModel?.availability()==='available'){

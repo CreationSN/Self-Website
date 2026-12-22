@@ -55,9 +55,10 @@ function respond(raw,choice){const facts=localized[replyLang=detect(raw)]||windo
  nextTurn=null
  const info=(id,content)=>[[facts[id][0], '',content,facts[id][3]]]
  const reference=(id,facts)=>pick('Relevant work','Esimerkki','सम्बन्धित काम')+' — '+facts[id][2]
- if(/infotron|icica|ict4sd|publication|papers|julkaisu|प्रकाशन/.test(q))return [facts[4]];if(!q||/password|private address|secret|salasana|पासवर्ड/.test(q))return []
- const conversation=projectReply(q,choice,previous)
- if(conversation){lastCase=null;return conversation}
+ if(/icica|ict4sd|publication|papers|julkaisu|प्रकाशन/.test(q))return [facts[4]];if(!q||/password|private address|secret|salasana|पासवर्ड/.test(q))return []
+ if(choice?.language)replyLang=choice.language
+ const conversation=portfolioReply(q,choice,previous)||projectReply(q,choice,previous)
+ if(conversation){lastCase=null;if(nextTurn)nextTurn.language=replyLang;return conversation}
  if(/^(hi|hello|hey|moi|hei|नमस्ते)[!. ]*$/.test(q))return info(0,facts[0][2]+' '+pick('What would you like to build?','Mitä haluaisit rakentaa?','तपाईं के बनाउन चाहनुहुन्छ?'))
  if(intents[0][0].test(q))return info(6,pick('Rates and availability are not listed. Send your goal, budget and timeline to ','Hintoja tai saatavuutta ei ole ilmoitettu. Lähetä tavoite, budjetti ja aikataulu osoitteeseen ','शुल्क र उपलब्धता यहाँ उल्लेख छैन। लक्ष्य, बजेट र समयसीमा पठाउनुहोस् — ')+'sandeshneupane2055@gmail.com')
  if(intents[1][0].test(q))return [facts[6]]
@@ -102,13 +103,13 @@ function respond(raw,choice){const facts=localized[replyLang=detect(raw)]||windo
  return retrieve(raw).map(row=>facts[windowFacts.indexOf(row)])
 }
 const suggestion=document.createElement('button')
-suggestion.textContent=pick('How can AI help my business?','Miten tekoäly auttaa yritystäni?','एआईले मेरो व्यवसायलाई कसरी सघाउँछ?')
+suggestion.textContent=pick('How can AI help my business grow?','Miten tekoäly voi auttaa yritystäni kasvamaan?','एआईले मेरो व्यवसायलाई कसरी सघाउँछ?')
 log.insertBefore(suggestion,log.querySelector('button'))
 
 function detect(raw){
  const q=raw.toLowerCase()
  if(/[ऀ-ॿ]/.test(q))return 'ne'
- if(/[äö]|\b(moi|hei|osaako|tunteeko|vektoritieto|miten|mita|kuka|missä|mitka|kuinka|onko|kerro|voiko|voisitko|haluan|anna|yrity|paljon|osaaminen|taidot|taito|opinnot|koulutus|yhteys|kokemus|suomi|hinta|tarvitsen|osaat|miten)/.test(q))return 'fi'
+ if(/[äö]|\b(moi|hei|kerro|työkalut|projektit|taidot|osaa|osaako|tunteeko|vektoritieto|miten|mita|kuka|missä|mitka|kuinka|onko|kerro|voiko|voisitko|haluan|anna|yrity|paljon|osaaminen|taidot|taito|opinnot|koulutus|yhteys|kokemus|suomi|hinta|tarvitsen|osaat|miten)/.test(q))return 'fi'
  if(/\b(hi|hello|do|has|who|what|how|where|why|can|does|tell|which|business|example|contact|help|i|my|his|skills|tools|about|experience|pricing|projects)\b/.test(q))return 'en'
  return lastCase||nextTurn?replyLang:lang
 }

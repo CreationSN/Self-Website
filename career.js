@@ -1,6 +1,35 @@
+// The alternatives describe tools for similar work, not past employment claims.
+const comparableTools={
+ 7:'Figma · Jira',9:'Canva · Adobe Premiere Pro',12:'Adobe Illustrator · Canva',
+ 13:'Figma · Adobe Photoshop',15:'Adobe InDesign · Adobe Illustrator',16:'Adobe Illustrator · Adobe Photoshop'
+}
+const peopleSkills=[
+ ['Collaboration','He worked with the team to improve the mobile layout while the site was being redesigned.','Yhteistyö','Hän kehitti mobiilinäkymää yhdessä tiimin kanssa sivustouudistuksen aikana.'],
+ ['Time management','He balanced daily social posts with website updates and international ticket campaigns.','Ajanhallinta','Hän sovitti päivittäiset somejulkaisut yhteen verkkosivupäivitysten ja kansainvälisten lippukampanjoiden kanssa.'],
+ ['Attention to detail','He checked distance readings and tested whether fire and smoke alerts reached the inbox.','Huolellisuus','Hän tarkisti etäisyysmittauksia ja testasi, saapuivatko palo- ja savuhälytykset sähköpostiin.'],
+ ['Empathy','He approached campus information from the perspective of students trying to find courses and services.','Empatia','Hän tarkasteli kampuksen tietoja kursseja ja palveluita etsivän opiskelijan näkökulmasta.'],
+ ['Problem solving','He broke the handoff from design to code into smaller steps and checked the result against the Figma design.','Ongelmanratkaisu','Hän jakoi suunnitelman muuntamisen koodiksi vaiheisiin ja vertasi lopputulosta Figma-suunnitelmaan.'],
+ ['Leadership','He coordinated the website and admin dashboard from planning through launch.','Johtaminen','Hän koordinoi sivuston ja hallintapaneelin toteutusta suunnittelusta julkaisuun.'],
+ ['Adaptability','He adapted the site for visitors using two languages and different screen sizes.','Sopeutumiskyky','Hän mukautti sivuston kahdelle kielelle ja eri näyttökooille.'],
+ ['Clear communication','He used prototypes to show the team how the website and dashboard would work.','Selkeä viestintä','Hän havainnollisti tiimille prototyypeillä, miten sivusto ja hallintapaneeli toimisivat.'],
+ ['Customer focus','He organized the solar services and contact form on one page so visitors could easily get in touch.','Asiakaslähtöisyys','Hän kokosi aurinkoenergiapalvelut ja yhteydenottolomakkeen samalle sivulle yhteydenoton helpottamiseksi.'],
+ ['Cultural awareness','He reviewed the city website from an international visitor’s perspective and suggested content changes.','Kulttuurien ymmärtäminen','Hän arvioi kaupungin sivustoa kansainvälisen kävijän näkökulmasta ja ehdotti sisältömuutoksia.'],
+ ['Responsibility','He looked after site maintenance alongside work on forms and payments.','Vastuullisuus','Hän huolehti sivuston ylläpidosta lomakkeiden ja maksujen kehittämisen ohella.'],
+ ['Initiative','He took the project from logo design to coding and managing the domain and hosting.','Oma-aloitteisuus','Hän vei työn logon suunnittelusta koodaukseen sekä verkkotunnuksen ja hostingin hallintaan.'],
+ ['Creativity','He translated one visual identity into social posts, posters and patches.','Luovuus','Hän sovelsi samaa visuaalista ilmettä somejulkaisuihin, julisteisiin ja haalarimerkkeihin.'],
+ ['Visual communication','He organized the company’s services and previous work so visitors could understand its offering.','Visuaalinen viestintä','Hän jäsensi yrityksen palvelut ja työnäytteet kävijöille selkeäksi kokonaisuudeksi.'],
+ ['Consistency','He kept the visual identity recognizable across different campaigns.','Johdonmukaisuus','Hän piti visuaalisen ilmeen tunnistettavana kampanjasta toiseen.'],
+ ['Teamwork','He developed campaign concepts with marketing colleagues for print and digital channels.','Tiimityö','Hän kehitti markkinointitiimin kanssa kampanjaideoita painettuihin ja digitaalisiin kanaviin.'],
+ ['Listening','He worked directly with clients to turn their branding needs into logos and brochures.','Kuuntelu','Hän kuunteli asiakkaiden toiveita ja toteutti niiden pohjalta logoja ja esitteitä.']
+]
+function peopleExample(i,code){
+ const offset=code==='fi'?2:0
+ return peopleSkills[i][offset]+' — '+peopleSkills[i][offset+1]
+}
+
 // Same order as roles. Each row has two contributions and the skills they demonstrate.
 const roleTools=[
- 'WordPress','','YOLO11n · RealSense D435i · ROS · Jetson Orin NX · Grafana',
+ 'WordPress','WordPress · Meta · Microsoft Teams','Python · YOLO11n · ByteTrack · OpenCV · RealSense D435i · ROS Noetic · Jetson Orin NX · InfluxDB · Grafana',
  'Microsoft Copilot Studio','Python · Figma API · LangChain · ChromaDB · DeepSeek V3 · Streamlit · WordPress · ACF',
  'Stripe','WordPress · TranslatePress · WPForms','','WordPress · Elementor · Hostinger','',
  'WordPress · Contact Form 7','Illustrator · HTML · CSS · JavaScript · PHP','','','Adobe Creative Suite','',''
@@ -106,8 +135,21 @@ function renderCareer(){
   const ul=add(body,'ul','')
   add(ul,'li',first);add(ul,'li',second)
   const field=(label,value)=>{const p=add(body,'p','');add(p,'b',label);p.append(' '+value)}
-  if(roleTools[i])field(c.tools,roleTools[i])
+  if(roleTools[i])field(c.tools,roleTools[i]+(i===1?(fi?' · Sosiaalinen media':' · Social media'):''))
+  else {
+   const methods={
+    7:['Wireframes · Interactive prototypes','Rautalankamallit · Interaktiiviset prototyypit'],
+    9:['Social media · Image and video editing','Sosiaalinen media · Kuvien ja videoiden muokkaus'],
+    12:['Visual identity · Posters · Patches','Visuaalinen ilme · Julisteet · Haalarimerkit'],
+    13:['Service pages · Online portfolio','Palvelusivut · Verkkoportfolio'],
+    15:['Print campaigns · Infographics · Social media','Painokampanjat · Infografiikka · Sosiaalinen media'],
+    16:['Logos · Brochures · Web graphics','Logot · Esitteet · Verkkografiikka']
+   }
+   field(fi?'Työn sisältö':'Deliverables',methods[i][fi?1:0])
+  }
   field(c.skills,skills)
+  field(fi?'Työelämätaito':'Soft skill',peopleExample(i,lang))
+  if(comparableTools[i])field(fi?'Työkaluvinkkejä vastaavaan työhön':'Suggested tools for similar work',comparableTools[i])
   if(url && url.startsWith('https://'))add(body,'a',c.project+' ↗').href=url
  }
 }
