@@ -4,21 +4,13 @@
     <loc>https://sandeshneupane.info.np/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sandeshneupane.info.np/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sandeshneupane.info.np/?lang=fi"/>
-    <xhtml:link rel="alternate" hreflang="ne" href="https://sandeshneupane.info.np/?lang=ne"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sandeshneupane.info.np/"/>
   </url>
   <url>
     <loc>https://sandeshneupane.info.np/?lang=fi</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sandeshneupane.info.np/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sandeshneupane.info.np/?lang=fi"/>
-    <xhtml:link rel="alternate" hreflang="ne" href="https://sandeshneupane.info.np/?lang=ne"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sandeshneupane.info.np/"/>
   </url>
-  <url>
-    <loc>https://sandeshneupane.info.np/?lang=ne</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sandeshneupane.info.np/"/>
-    <xhtml:link rel="alternate" hreflang="fi" href="https://sandeshneupane.info.np/?lang=fi"/>
-    <xhtml:link rel="alternate" hreflang="ne" href="https://sandeshneupane.info.np/?lang=ne"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sandeshneupane.info.np/"/>
-  </url>
+  
 </urlset>

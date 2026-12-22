@@ -68,9 +68,7 @@ let switching=false
 try {
  switching=sessionStorage.getItem('switchLang')==='1'
  sessionStorage.removeItem('switchLang')
- document.querySelector('select').addEventListener('change',()=>{
-   try { sessionStorage.setItem('switchLang','1') } catch {}
- })
+
 } catch { /* Storage may be disabled. */ }
 if(reduced || switching)finish()
 else setTimeout(finish,8500)

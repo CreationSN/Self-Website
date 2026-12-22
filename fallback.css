@@ -1,3 +1,1 @@
-body.loading{background:var(--paper);overflow:auto}
-.loading main,.loading header{visibility:visible}
-#loading-screen,.ask,select,#about,#experience,nav a[href="#experience"],nav a[href="#about"]{display:none}
+.loading main,.loading header{visibility:visible}body.loading{overflow:auto;background:var(--paper)}#loading-screen,.reveal{opacity:1;transform:none}#loading-screen,.launcher,.lang-toggle{display:none}

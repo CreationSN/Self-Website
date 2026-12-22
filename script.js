@@ -7,11 +7,9 @@ const services=[
 ]
 translatePage();if(!en)roles[1][2]=fi?"Kesäkuu 2026 – 1.10.2026":"जुन २०२६ – १ अक्टोबर २०२६";services.forEach(([title,desc,id,tags],i)=>{
 const [company,,,,example]=roles[id]
-$('#cards').innerHTML+=`<article><div class="art a${i}" aria-hidden="true">${['<em>Which plan fits my team?</em><em>✦ &nbsp; Let’s compare.</em>','<strong>Figma</strong> → <strong>WordPress</strong>','<strong>Get a quote ↗</strong>','<strong>◎</strong>'][i]}</div><div><h3>${title}</h3><p>${desc}</p><a href="#job${id}">${company} ↘</a></div></article>`
 facts.push([title,tags,desc.replace(/^I /,'Sandesh can '),'work'])
 })
 facts.push(['Business growth','business businesses grow help services value company startups clients benefit revenue','Sandesh can help businesses capture enquiries with simpler websites, answer buyer questions with AI grounded in company resources, and automate manual tasks. For example, his Bato project connected event registration and Stripe payments.','work'])
-$('#research p').textContent=facts[4][2]
 localFacts()
 const skillCopy={
  en:['Skills','I build AI assistants that search company documents, automate design handoffs and develop computer vision systems for robots.','Tools & technologies'],
@@ -19,9 +17,7 @@ const skillCopy={
  ne:['सीप','म कम्पनीका कागजातबाट उत्तर खोज्ने एआई सहायक बनाउँछु, डिजाइनलाई वेबसाइटमा बदल्ने काम स्वचालित गर्छु र रोबोटका लागि कम्प्युटर भिजन प्रणाली विकास गर्छु।','उपकरण र प्रविधि']
 }
 const [skillTitle,skillText,toolTitle]=skillCopy[lang]
-$('#bio').innerHTML='<div><b>'+skillTitle+'</b><p>'+skillText+'</p></div>'
 facts[3][0]=toolTitle
-for(const i of [3,1,2,5])$('#bio').innerHTML+='<div><b>'+facts[i][0]+'</b><p>'+facts[i][2].replace('He earned','I earned').replace('His tools','My tools').replace('His native','My native').replace('He uses','I use').replace('speaks','speak').replace('His training','My training')+'</p></div>'
 renderCareer()
 roles.forEach(([org,job,date,place,detail],i)=>{
 
@@ -40,7 +36,7 @@ const k=fields.findIndex(f=>f.includes(t))
 return s+(k<0?0:[3,2,1][k]*Math.log(1+docs.length/n))
 },0)})).sort((a,b)=>b.score-a.score).filter((r,i,a)=>r.score && r.score>=a[0].score*.76).slice(0,3).map(r=>facts[r.i])
 }
-const box=$('dialog'),log=$('#log'),input=$('input')
+const box=$('#chat'),log=$('#log'),input=$('#chat input')
 const launcher=$('.launcher')
 $('.launcher span').textContent=en?'Ask AI':fi?'Kysy tekoälyltä':'एआईलाई सोध्नुहोस्'
 box.setAttribute('aria-label',$('.top b').textContent)
@@ -56,9 +52,9 @@ box.onclose=()=>launcher.setAttribute('aria-expanded','false')
 function dismissChat(){box.close();opener?.focus({preventScroll:true})}
 document.addEventListener('keydown',e=>{if(box.open&&e.key==='Escape')dismissChat()})
 $('.top button').onclick=dismissChat
-log.onclick=e=>{if(e.target.closest('a'))box.close();if(e.target.matches('button')){input.value=e.target.textContent;$('form').requestSubmit()}}
+log.onclick=e=>{if(e.target.closest('a'))box.close();if(e.target.matches('button')){input.value=e.target.textContent;$('#chat form').requestSubmit()}}
 function message(t,cls=''){let p=document.createElement('p');p.className=cls;p.textContent=t;log.append(p);return p}
-$('form').onsubmit=async e=>{
+$('#chat form').onsubmit=async e=>{
 e.preventDefault()
 const q=input.value.trim()
 if(!q)return
@@ -90,13 +86,6 @@ const papers=[
  ['I built a personal AI agent in Google AI Studio that accepts spoken requests.','Rakensin Google AI Studiossa henkilökohtaisen tekoälyagentin, joka vastaanottaa puhekomentoja.','मैले Google AI Studio मा आवाजबाट निर्देशन लिने व्यक्तिगत एआई एजेन्ट बनाएँ।']]
 ]
 const localeIndex=['en','fi','ne'].indexOf(lang)
-$('#research p').remove()
-papers.forEach(([title,date,summary],i)=>{
- const entry=document.createElement('div')
- entry.innerHTML='<small>'+date+'</small><h4>'+title+'</h4><p>'+summary[localeIndex]+'</p>'
- if(i)entry.querySelector('p').textContent+=[' A book chapter is planned for Springer Nature’s LNNS series.',' Kirjan luku on suunnitteilla Springer Naturen LNNS-sarjaan.',' Springer Nature को LNNS शृङ्खलामा पुस्तक अध्यायका रूपमा प्रकाशन गर्ने योजना छ।'][localeIndex];if(!i)entry.append($('#research a'))
- $('#research').append(entry)
-})
 facts[4][2]=papers.map(([title,date])=>title+' — '+date).join('\n\n')
 
 // Scope the controls to the career timeline. A role can belong to multiple disciplines.
@@ -158,4 +147,5 @@ document.addEventListener('click',e=>{
  if(link){resetJobs(link.hash);requestAnimationFrame(reveal)}
 },true)
 addEventListener('hashchange',()=>{if(/^#job\d+$/.test(location.hash)){resetJobs(location.hash);reveal()}})
+
 

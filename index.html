@@ -1,12 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sandesh Neupane | AI &amp; Software Developer in Finland</title>
 <meta name="description" content="I build AI agents, RAG systems and Python automation to answer customer questions and reduce manual work. Explore my projects and research in Kuopio, Finland.">
 <link rel="alternate" hreflang="en" href="https://sandeshneupane.info.np/">
 <link rel="alternate" hreflang="fi" href="https://sandeshneupane.info.np/?lang=fi">
-<link rel="alternate" hreflang="ne" href="https://sandeshneupane.info.np/?lang=ne">
 <link rel="alternate" hreflang="x-default" href="https://sandeshneupane.info.np/">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><meta property="og:type" content="profile">
 <meta property="og:title" content="Sandesh Neupane | AI &amp; Software Developer in Finland">
@@ -41,30 +40,506 @@
   }
 }</script>
 
-<link rel="stylesheet" href="styles.css?v=12"><script defer src="knowledge.js?v=4"></script><script defer src="lang.js?v=12"></script><script defer src="translations.js?v=4"></script><script defer src="career.js?v=11"></script><script defer src="script.js?v=11"></script><link rel="stylesheet" href="intro.css"><script defer src="intro.js?v=11"></script><script defer src="assistant.js?v=11"></script><noscript><link rel="stylesheet" href="fallback.css"></noscript></head>
-<body id="home" class="loading"><div id="loading-screen" aria-hidden="true"><div class="loading-content"><p id="loading-text" class="loading-text">Hello</p></div></div><header><nav><a class="brand" href="#home">sn<span>.</span></a><a class="social" href="https://www.linkedin.com/in/sandeshneupane2055/">LinkedIn ↗</a><a class="social" href="https://github.com/CreationSN">GitHub ↗</a><select aria-label="Language"><option value="en">EN</option><option value="fi">FI</option><option value="ne">ने</option></select></nav></header>
-<main><section class="hero"><div><small><i></i> Kuopio, Finland</small><h1>Sandesh<br>Neupane<span>.</span></h1>
-<h3>AI & Software Developer</h3><p>I build AI agents, retrieval-augmented generation (RAG) systems and intelligent automation. I use Python and full-stack development to turn applied AI research into tools businesses can use.</p>
-<div class="actions"><a class="primary" href="#work">See how I help ↓</a><button class="ask">✦ &nbsp; Ask about me</button><a class="cv" href="Sandesh-Neupane-CV.pdf" download="Sandesh-Neupane-CV.pdf" hreflang="en" type="application/pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Download CV</span> <small>PDF</small></a></div></div>
-<figure><img alt="Sandesh Neupane" fetchpriority="high" src="sandesh-1200.jpg" srcset="sandesh-640.jpg 640w, sandesh-1200.jpg 1200w" sizes="(max-width: 470px) 89vw, (max-width: 800px) 420px, min(39vw, 486px)"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M47 246 C-134 445 545 199 351 165" stroke="white" fill="none" stroke-width="2"/><path fill="white" d="M320 209q0 26 24 26-24 0-24 26 0-26-24-26 24 0 24-26"/></svg></figure></section>
-<section id="work"><h2>How I help businesses<span>.</span></h2><noscript><p>I build customer support assistants, automate repetitive work and develop computer vision systems. <a href="https://www.linkedin.com/in/sandeshneupane2055/">Explore my experience on LinkedIn ↗</a></p></noscript><p class="lead"></p><div id="cards"></div>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css"><link rel="stylesheet" href="intro.css"><script defer src="knowledge.js?v=21"></script>
+<script defer src="lang.js?v=21"></script>
+<script defer src="translations.js?v=21"></script>
+<script defer src="career.js?v=21"></script>
+<script defer src="script.js?v=21"></script>
+<script defer src="intro.js?v=21"></script>
+<script defer src="assistant.js?v=21"></script>
+<script defer src="design.js?v=21"></script><noscript><link rel="stylesheet" href="fallback.css"></noscript></head>
+<body class="loading"><div id="loading-screen" aria-hidden="true"><div class="loading-content"><p id="loading-text" class="loading-text">Hello</p></div></div><header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#home">Sandesh <em>Neupane</em></a>
+    <nav class="nav-links" data-aria-en="Main navigation" data-aria-fi="Päänavigaatio" aria-label="Main navigation">
+      <a href="#work" data-en="Work" data-fi="Työt">Work</a>
+      <a href="#what" data-en="What I do" data-fi="Mitä teen">What I do</a>
+      <a href="#experience" data-en="Experience" data-fi="Kokemus">Experience</a><a href="#research" data-en="Research" data-fi="Tutkimus">Research</a>
+      <a href="#about" data-en="About" data-fi="Tietoa minusta">About</a>
+      <a href="#contact" data-en="Contact" data-fi="Yhteystiedot">Contact</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" data-en="Menu" data-fi="Valikko" data-aria-en="Open menu" data-aria-fi="Avaa valikko" aria-label="Open menu">Menu</button>
+    <div class="lang-toggle" role="group" data-aria-en="Language / Kieli" data-aria-fi="Kieli / Language" aria-label="Language / Kieli">
+      <button type="button" id="btnEn" aria-pressed="true">EN</button><span class="sep" aria-hidden="true">|</span><button type="button" id="btnFi" aria-pressed="false">FI</button>
+    </div>
+  </div>
+  <nav class="mobile-links" id="mobileLinks" data-aria-en="Mobile navigation" data-aria-fi="Mobiilinavigaatio" aria-label="Mobile navigation">
+    <a href="#work" data-en="Work" data-fi="Työt">Work</a>
+    <a href="#what" data-en="What I do" data-fi="Mitä teen">What I do</a>
+    <a href="#experience" data-en="Experience" data-fi="Kokemus">Experience</a><a href="#research" data-en="Research" data-fi="Tutkimus">Research</a>
+    <a href="#about" data-en="About" data-fi="Tietoa minusta">About</a>
+    <a href="#contact" data-en="Contact" data-fi="Yhteystiedot">Contact</a>
+  </nav>
+</header>
 
-<div id="process">
-<h3>How I work</h3>
-<ol>
-<li><h4>Define the goal</h4><p>We walk through one task and decide what success looks like, such as fewer manual edits.</p></li>
-<li><h4>Build a prototype</h4><p>I use a real example from your team to build a small working version you can try.</p></li>
-<li><h4>Test together</h4><p>We compare the results with your current workflow and check where human review is needed.</p></li>
-<li><h4>Launch and refine</h4><p>I connect the solution to your tools, show your team how to use it and refine it from feedback.</p></li>
-</ol>
+<main>
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-shell">
+    <div class="hero-copy">
+      <span class="index-mark m1" aria-hidden="true">+</span>
+      <span class="index-mark m2" aria-hidden="true">+</span>
+      <p class="mono hero-eyebrow rise" data-style="v0" data-en="AI &amp; Software Developer — Kuopio, Finland" data-fi="Tekoäly- ja ohjelmistokehittäjä — Kuopio, Suomi">AI &amp; Software Developer — Kuopio, Finland</p>
+      <h1 class="hero-name rise" data-style="v28">Sandesh<br><em>Neupane</em></h1>
+      <p class="hero-headline rise" data-style="v57" data-en="I build AI tools<br><span class=&quot;tone&quot;>people can <em>actually</em> use.</span>" data-fi="Rakennan tekoälytyökaluja,<br><span class=&quot;tone&quot;>joita ihmiset <em>oikeasti</em> käyttävät.</span>">I build AI tools<br><span class="tone">people can <em>actually</em> use.</span></p>
+      <p class="hero-intro rise" data-en="I help teams automate repetitive work, find answers in company documents and monitor equipment with computer vision." data-fi="Autan tiimejä automatisoimaan rutiineja, löytämään vastauksia yrityksen asiakirjoista ja valvomaan laitteita konenäön avulla.">I help teams automate repetitive work, find answers in company documents and monitor equipment with computer vision.</p>
+      <div class="proof-strip rise" data-style="v114">
+        <span data-en="2 research papers · 2026" data-fi="2 tutkimusartikkelia · 2026">2 research papers · 2026</span>
+        <span data-en="BEng, Savonia UAS" data-fi="Insinööri (AMK), Savonia">BEng, Savonia UAS</span>
+        <span data-en="University of Turku + Savonia" data-fi="Turun yliopisto + Savonia">University of Turku + Savonia</span>
+      </div>
+      <div class="hero-links rise" data-style="v144">
+        <a class="btn" href="#work" data-en="See my work ↓" data-fi="Katso työni ↓">See my work ↓</a>
+        <a class="link-quiet" href="Sandesh-Neupane-CV.pdf" download data-en="Download CV ↓" data-fi="Lataa CV ↓">Download CV ↓</a>
+      </div>
+      <p class="hero-status rise" data-style="v174"><span class="dot" aria-hidden="true"></span><span data-en="Looking for an AI engineering / research role · Right to work in Finland" data-fi="Etsin tekoälyinsinöörin / tutkijan työtä · Työoikeus Suomessa">Looking for an AI engineering / research role · Right to work in Finland</span></p>
+    </div>
+    <figure class="hero-portrait" data-style="v204">
+      <img src="portrait.jpg" fetchpriority="high" data-alt-en="Portrait of Sandesh Neupane" data-alt-fi="Sandesh Neupanen muotokuva" alt="Portrait of Sandesh Neupane">
+      <figcaption data-en="Kuopio, Finland" data-fi="Kuopio, Suomi">Kuopio, Finland</figcaption>
+    </figure>
+    <div class="activity" id="activity" aria-label="Recent work">
+      <div class="act-card"><span class="act-dot"></span><span><span class="act-title">Paper accepted — ICICA 2026</span><br><span class="act-detail">University of Cambridge, UK</span></span></div>
+      <div class="act-card"><span class="act-dot ink"></span><span><span class="act-title">Thesis published</span><br><span class="act-detail">Theseus — Savonia UAS</span></span></div>
+      <div class="act-card"><span class="act-dot grey"></span><span><span class="act-title">AI perception intern — 2026</span><br><span class="act-detail">University of Turku</span></span></div>
+    </div>
+  </div>
+  <div class="skills-strip">
+    <span data-en="Python · LangChain · RAG / ChromaDB · Computer Vision · Copilot Studio" data-fi="Python · LangChain · RAG / ChromaDB · Konenäkö · Copilot Studio">Python · LangChain · RAG / ChromaDB · Computer Vision · Copilot Studio</span>
+    <span class="scroll-cue" data-en="Scroll ↓" data-fi="Selaa ↓">Scroll ↓</span>
+  </div>
+  <canvas class="dissolve" id="dissolveHero" aria-hidden="true"></canvas>
 </div>
-<div id="research"><h3>Research</h3><p></p><a href="https://urn.fi/URN:NBN:fi:amk-202605049033">Read the thesis ↗</a></div></section>
-<section id="experience"><h2>Experience<span>.</span></h2><div id="jobs"></div></section>
-<section id="about"><h2>About me<span>.</span></h2><p id="story"></p><div id="bio"></div></section>
-<section id="soft"></section>
-<footer id="contact"><div><h2>Have a project in mind?</h2><p>Tell me what takes up your team’s time and what you’d like to change.</p></div>
-<a class="primary" href="mailto:sandeshneupane2055@gmail.com">Email me ↗</a>
-<div class="signature"><span>© Sandesh Neupane · Kuopio, Finland</span><a href="#home">Back to top ↑</a></div></footer></main>
+
+<!-- 01 WORK -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="mono sec-label" data-en="What I do" data-fi="Mitä teen">What I do</p>
+      <h2 data-en="How I help businesses<br><span class=&quot;tone&quot;>agents, vision, automation</span>" data-fi="Näin autan yrityksiä<br><span class=&quot;tone&quot;>agentit, konenäkö, automaatio</span>">How I help businesses<br><span class="tone">agents, vision, automation</span></h2>
+    </div>
+    <div class="do-grid">
+      <div class="do-col reveal">
+        <p class="do-num">(a)</p>
+        <h3 data-en="AI agents &amp; RAG" data-fi="Tekoälyagentit ja RAG">AI agents &amp; RAG</h3>
+        <p data-en="I build agents that search your own documents before they answer. My thesis system turned Figma designs into WordPress themes; at Savonia I built a Copilot Studio agent for the university." data-fi="Rakennan agentteja, jotka hakevat tietoa omista asiakirjoistasi ennen vastaamista. Opinnäytetyöjärjestelmäni muutti Figma-suunnitelmat WordPress-teemoiksi; Savoniassa rakensin Copilot Studio -agentin ammattikorkeakoululle.">I build agents that search your own documents before they answer. My thesis system turned Figma designs into WordPress themes; at Savonia I built a Copilot Studio agent for the university.</p>
+        <p class="do-tools">Python<br>LangChain · ChromaDB<br>Microsoft Copilot Studio</p>
+      </div>
+      <div class="do-col reveal">
+        <p class="do-num">(b)</p>
+        <h3 data-en="Computer vision" data-fi="Konenäkö">Computer vision</h3>
+        <p data-en="At the University of Turku I worked on perception systems — detecting and tracking objects with depth cameras, running on small hardware at the edge." data-fi="Turun yliopistossa työskentelin havaintojärjestelmien parissa — kohteiden tunnistusta ja seurantaa syvyyskameroilla, pienellä reunalaitteistolla.">At the University of Turku I worked on perception systems — detecting and tracking objects with depth cameras, running on small hardware at the edge.</p>
+        <p class="do-tools">YOLO11n · OpenCV<br>RealSense · ROS<br>Jetson</p>
+      </div>
+      <div class="do-col reveal">
+        <p class="do-num">(c)</p>
+        <h3 data-en="Automation &amp; web tools" data-fi="Automaatio ja verkkotyökalut">Automation &amp; web tools</h3>
+        <p data-en="Small tools that take repetitive work away: website checks as a readable PDF report, or approving site changes from Telegram before they publish." data-fi="Pieniä työkaluja, jotka poistavat toistuvaa työtä: verkkosivutarkistukset luettavana PDF-raporttina tai sivustomuutosten hyväksyminen Telegramista ennen julkaisua.">Small tools that take repetitive work away: website checks as a readable PDF report, or approving site changes from Telegram before they publish.</p>
+        <p class="do-tools" data-en="Full-stack development<br>WordPress · Telegram<br>PDF generation" data-fi="Full stack -kehitys<br>WordPress · Telegram<br>PDF-tuotanto">Full-stack development<br>WordPress · Telegram<br>PDF generation</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="mono sec-label" data-en="Work" data-fi="Työt">Work</p>
+      <h2 data-en="Selected work<br><span class=&quot;tone&quot;>opened up, case by case</span>" data-fi="Valittuja töitä<br><span class=&quot;tone&quot;>avattuna tapaus kerrallaan</span>">Selected work<br><span class="tone">opened up, case by case</span></h2>
+      <p class="sec-intro" data-en="Four projects I'm most proud of, plus a few smaller ones. Open any of them to see the problem I solved, how I worked, the tools I used and the skills I learned." data-fi="Neljä projektia, joista olen eniten ylpeä, sekä muutama pienempi. Avaa mikä tahansa nähdäksesi ongelman, jonka ratkaisin, miten työskentelin, käyttämäni työkalut ja oppimani taidot.">Four projects I'm most proud of, plus a few smaller ones. Open any of them to see the problem I solved, how I worked, the tools I used and the skills I learned.</p>
+    </div>
+
+    <div class="work-list">
+      <button class="project" type="button" data-project="figma">
+        <span class="p-meta"><span class="p-num">01</span><br>2026</span>
+        <span>
+          <h3>Figma-to-WordPress Agentic AI</h3>
+          <span class="p-desc" data-en="My thesis project: a system that reads a Figma design and produces a WordPress theme you can deploy." data-fi="Opinnäytetyöprojektini: järjestelmä, joka lukee Figma-suunnitelman ja tuottaa käyttöön otettavan WordPress-teeman.">My thesis project: a system that reads a Figma design and produces a WordPress theme you can deploy.</span>
+          <span class="p-tools">Python · LangChain · ChromaDB · Figma API</span><br>
+          <span class="p-read" data-en="Problem · process · tools · skills →" data-fi="Ongelma · prosessi · työkalut · taidot →">Problem · process · tools · skills →</span>
+        </span>
+        <span class="schematic" aria-hidden="true">
+          <svg viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="26" y="42" width="104" height="156"/>
+            <path d="M26 68h104"/><circle cx="40" cy="55" r="3"/><circle cx="54" cy="55" r="3"/>
+            <path d="M42 150a36 36 0 0 1 72 0" stroke="#b14a24"/>
+            <circle cx="78" cy="112" r="11" stroke="#b14a24"/>
+            <path d="M42 168h72M42 182h48"/>
+            <path d="M146 120h34M172 110l10 10-10 10" stroke="#b14a24"/>
+            <rect x="196" y="42" width="98" height="156"/>
+            <path d="M196 68h98M212 88h66M212 104h66M212 132h30v30h-30zM252 132h26v30h-26zM212 178h66"/>
+          </svg>
+        </span>
+        <span class="p-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="project" type="button" data-project="infotron">
+        <span class="p-meta"><span class="p-num">02</span><br>2026</span>
+        <span>
+          <h3>INFOTRON</h3>
+          <span class="p-desc" data-en="A personal assistant you talk to, built to test how voice-first interaction changes everyday tasks." data-fi="Henkilökohtainen avustaja, jolle puhutaan — rakennettu testaamaan, miten äänipohjainen vuorovaikutus muuttaa arjen tehtäviä.">A personal assistant you talk to, built to test how voice-first interaction changes everyday tasks.</span>
+          <span class="p-tools">Google AI Studio · LLM APIs · Voice</span><br>
+          <span class="p-read" data-en="Problem · process · tools · skills →" data-fi="Ongelma · prosessi · työkalut · taidot →">Problem · process · tools · skills →</span>
+        </span>
+        <span class="schematic" aria-hidden="true">
+          <svg viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M24 120h272" stroke-dasharray="2 6"/>
+            <path d="M52 104v32M76 92v56M100 76v88M124 96v48"/>
+            <path d="M148 60v120M172 84v72M196 100v40" stroke="#b14a24" stroke-width="2.2"/>
+            <path d="M220 88v64M244 104v32M268 112v16"/>
+            <circle cx="160" cy="120" r="72" stroke-dasharray="2 7"/>
+          </svg>
+        </span>
+        <span class="p-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="project" type="button" data-project="webfitlab">
+        <span class="p-meta"><span class="p-num">03</span><br>—</span>
+        <span>
+          <h3>WebFitLab</h3>
+          <span class="p-desc" data-en="Website checks turned into a PDF report a site owner can actually read, share and act on. It's live — you can try it." data-fi="Verkkosivutarkistukset muutettuna PDF-raportiksi, jonka sivuston omistaja voi oikeasti lukea, jakaa ja hyödyntää. Se on julkaistu — voit kokeilla sitä.">Website checks turned into a PDF report a site owner can actually read, share and act on. It's live — you can try it.</span>
+          <span class="p-tools" data-en="Full-stack web · PDF reports" data-fi="Full stack -verkkokehitys · PDF-raportit">Full-stack web · PDF reports</span><br>
+          <span class="p-read" data-en="Problem · process · tools · skills →" data-fi="Ongelma · prosessi · työkalut · taidot →">Problem · process · tools · skills →</span>
+        </span>
+        <span class="schematic" aria-hidden="true">
+          <svg viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="70" y="30" width="150" height="180"/>
+            <path d="M92 62h106M92 82h106M92 102h70"/>
+            <rect x="92" y="126" width="14" height="14"/><path d="M95 133l4 4 7-8" stroke="#b14a24"/>
+            <path d="M118 133h64"/>
+            <rect x="92" y="154" width="14" height="14"/><path d="M95 161l4 4 7-8" stroke="#b14a24"/>
+            <path d="M118 161h48"/>
+            <rect x="92" y="182" width="14" height="14"/><path d="M118 189h56"/>
+            <circle cx="222" cy="158" r="40" stroke="#b14a24" stroke-width="2"/>
+            <path d="M250 188l34 34" stroke="#b14a24" stroke-width="2.4"/>
+          </svg>
+        </span>
+        <span class="p-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="project" type="button" data-project="tron">
+        <span class="p-meta"><span class="p-num">04</span><br>—</span>
+        <span>
+          <h3>TRON · Computer vision</h3>
+          <span class="p-desc" data-en="Teaching a camera to find and label objects in real time." data-fi="Kameran opettaminen löytämään ja nimeämään kohteita reaaliajassa.">Teaching a camera to find and label objects in real time.</span>
+          <span class="p-tools">Python · OpenCV</span><br>
+          <span class="p-read" data-en="Problem · process · tools · skills →" data-fi="Ongelma · prosessi · työkalut · taidot →">Problem · process · tools · skills →</span>
+        </span>
+        <span class="schematic" aria-hidden="true">
+          <svg viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M20 60h280M20 120h280M20 180h280M80 20v200M160 20v200M240 20v200" stroke="#cbbfa6"/>
+            <rect x="44" y="44" width="92" height="92" stroke="#b14a24" stroke-width="2"/>
+            <circle cx="90" cy="90" r="26"/>
+            <path d="M44 44h44v16H44z" fill="#b14a24" stroke="none"/>
+            <rect x="186" y="96" width="96" height="76"/>
+            <path d="M210 172l24-44 24 44"/>
+            <path d="M186 96h40v14h-40z" fill="currentColor" stroke="none"/>
+            <rect x="96" y="168" width="52" height="40"/>
+            <circle cx="122" cy="188" r="11"/>
+          </svg>
+        </span>
+        <span class="p-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <p class="mono more-label" data-en="More work" data-fi="Lisää töitä">More work</p>
+    <div class="more-list">
+      <button class="project" type="button" data-project="telegram">
+        <span class="p-meta"><span class="p-num">05</span><br>—</span>
+        <span>
+          <h3 data-en="Telegram WordPress Demo" data-fi="Telegram WordPress -demo">Telegram WordPress Demo</h3>
+          <span class="p-desc" data-en="Website owners preview and approve changes in Telegram before anything goes live." data-fi="Verkkosivujen omistajat esikatselevat ja hyväksyvät muutokset Telegramissa ennen julkaisua.">Website owners preview and approve changes in Telegram before anything goes live.</span>
+          <span class="p-tools">Telegram · WordPress</span><br>
+          <span class="p-read" data-en="Problem · process · tools · skills →" data-fi="Ongelma · prosessi · työkalut · taidot →">Problem · process · tools · skills →</span>
+        </span>
+        <span class="schematic" aria-hidden="true">
+          <svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="116" y="18" width="88" height="164"/>
+            <path d="M148 34h24"/>
+            <path d="M132 58h44v22h-44zM132 94h56v22h-56z"/>
+            <circle cx="160" cy="146" r="14" stroke="#b14a24" stroke-width="2"/>
+            <path d="M153 146l5 5 9-10" stroke="#b14a24" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="p-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="project" type="button" data-project="pielispakari">
+        <span class="p-meta"><span class="p-num">06</span><br>2026</span>
+        <span>
+          <h3 data-en="Pielispakari Website Redesign" data-fi="Pielispakarin verkkosivujen uudistus">Pielispakari Website Redesign</h3>
+          <span class="p-desc" data-en="A bilingual redesign concept for a Finnish bakery — Finnish first, English alongside." data-fi="Kaksikielinen uudistuskonsepti suomalaiselle leipomolle — suomi ensin, englanti rinnalla.">A bilingual redesign concept for a Finnish bakery — Finnish first, English alongside.</span>
+          <span class="p-tools" data-en="Web design · FI / EN" data-fi="Verkkosuunnittelu · FI / EN">Web design · FI / EN</span><br>
+          <span class="p-read" data-en="Problem · process · tools · skills →" data-fi="Ongelma · prosessi · työkalut · taidot →">Problem · process · tools · skills →</span>
+        </span>
+        <span class="schematic" aria-hidden="true">
+          <svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="52" y="30" width="216" height="140"/>
+            <path d="M52 56h216"/>
+            <circle cx="68" cy="43" r="3"/><circle cx="82" cy="43" r="3"/>
+            <path d="M196 43h56" stroke="#b14a24"/>
+            <path d="M76 140a34 34 0 0 1 68 0"/>
+            <circle cx="110" cy="104" r="10" stroke="#b14a24"/>
+            <path d="M168 92h76M168 110h76M168 128h48M76 154h168"/>
+          </svg>
+        </span>
+        <span class="p-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="project" type="button" data-project="copilot">
+        <span class="p-meta"><span class="p-num">07</span><br>2025–26</span>
+        <span>
+          <h3 data-en="Copilot Studio Agent for Savonia" data-fi="Copilot Studio -agentti Savonialle">Copilot Studio Agent for Savonia</h3>
+          <span class="p-desc" data-en="A Microsoft Copilot Studio agent I built and refined for Savonia over about a year." data-fi="Microsoft Copilot Studio -agentti, jonka rakensin ja jota hioin Savonialle noin vuoden ajan.">A Microsoft Copilot Studio agent I built and refined for Savonia over about a year.</span>
+          <span class="p-tools">Microsoft Copilot Studio</span><br>
+          <span class="p-read" data-en="Problem · process · tools · skills →" data-fi="Ongelma · prosessi · työkalut · taidot →">Problem · process · tools · skills →</span>
+        </span>
+        <span class="schematic" aria-hidden="true">
+          <svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="56" y="28" width="208" height="144"/>
+            <path d="M56 54h208"/>
+            <circle cx="76" cy="41" r="4"/>
+            <path d="M80 78h96v26H92l-12 12z"/>
+            <path d="M92 91h72"/>
+            <path d="M144 122h96v26h-84l-12 12z" stroke="#b14a24"/>
+            <path d="M156 135h72" stroke="#b14a24"/>
+          </svg>
+        </span>
+        <span class="p-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- 02 SEE IT WORK -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="mono sec-label" data-en="See it work" data-fi="Katso miten se toimii">See it work</p>
+      <h2 data-en="See it work<br><span class=&quot;tone&quot;>four interactive walkthroughs</span>" data-fi="Katso miten se toimii<br><span class=&quot;tone&quot;>neljä interaktiivista esittelyä</span>">See it work<br><span class="tone">four interactive walkthroughs</span></h2>
+      <p class="sec-intro" data-en="A small replay of how each tool runs, step by step. It plays on its own — or pick a tool yourself." data-fi="Pieni toisto siitä, miten kukin työkalu toimii vaihe vaiheelta. Se pyörii itsestään — tai valitse työkalu itse.">A small replay of how each tool runs, step by step. It plays on its own — or pick a tool yourself.</p>
+    </div>
+    <div class="demo-window" id="demoWindow">
+      <div class="demo-bar" aria-hidden="true"><span class="wdot"></span><span class="wdot"></span><span class="wdot"></span><span class="demo-name" data-en="Sandesh's tools" data-fi="Sandeshin työkalut">Sandesh's tools</span></div>
+      <div class="demo-body">
+        <div class="demo-tabs" role="tablist" data-aria-en="Choose a tool" data-aria-fi="Valitse työkalu" aria-label="Choose a tool">
+          <button class="demo-tab" type="button" role="tab" id="tab-figma" aria-selected="true" data-tool="figma"><span class="tab-mark">01</span><span>Figma → WordPress</span></button>
+          <button class="demo-tab" type="button" role="tab" id="tab-infotron" aria-selected="false" tabindex="-1" data-tool="infotron"><span class="tab-mark">02</span><span>INFOTRON</span></button>
+          <button class="demo-tab" type="button" role="tab" id="tab-webfitlab" aria-selected="false" tabindex="-1" data-tool="webfitlab"><span class="tab-mark">03</span><span>WebFitLab</span></button>
+          <button class="demo-tab" type="button" role="tab" id="tab-tron" aria-selected="false" tabindex="-1" data-tool="tron"><span class="tab-mark">04</span><span data-en="TRON Detection" data-fi="TRON-tunnistus">TRON Detection</span></button>
+        </div>
+        <div class="demo-stage" role="tabpanel" id="demoPanel" aria-labelledby="tab-figma">
+          <div>
+            <div class="demo-prompt"><span class="prompt-mark" aria-hidden="true">›</span><span id="demoPrompt">Convert this Figma design into a WordPress theme</span><span class="caret" id="demoCaret" aria-hidden="true"></span></div>
+            <div class="typing-dots" id="demoDots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <ul class="demo-steps" id="demoSteps"></ul>
+            <div class="demo-status"><span class="demo-counter" id="demoCounter">0</span><span class="demo-status-label" id="demoStatusLabel">Steps complete</span></div>
+          </div>
+          <div class="demo-visual" id="demoVisual" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <p class="demo-hint" id="demoHint" data-en="Click a tool to explore ↑" data-fi="Klikkaa työkalua tutkiaksesi ↑">Click a tool to explore ↑</p>
+  </div>
+</section>
+
+<!-- 03 WHAT I DO -->
+<section id="experience"><div class="wrap"><h2 data-en="Experience" data-fi="Työkokemus">Experience</h2><div id="jobs"></div></div></section><section id="soft" class="wrap"></section><section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="mono sec-label" data-en="How I work" data-fi="Miten työskentelen">How I work</p>
+      <h2 data-en="How I work<br><span class=&quot;tone&quot;>define, build, test, launch</span>" data-fi="Miten työskentelen<br><span class=&quot;tone&quot;>määrittele, rakenna, testaa, julkaise</span>">How I work<br><span class="tone">define, build, test, launch</span></h2>
+    </div>
+    <div class="process-list" id="processList">
+      <div class="proc-card active" data-proc="0">
+        <button class="proc-head" type="button" aria-expanded="true"><span class="proc-num">01</span><span class="proc-name" data-en="Define" data-fi="Määrittele">Define</span><span class="proc-plus" aria-hidden="true">+</span></button>
+        <div class="proc-body"><div class="proc-inner"><div class="proc-content">
+          <p data-en="I start by understanding the problem and the people who will use the thing. A clear brief saves weeks later — my thesis and the Savonia agent both began as conversations, not code." data-fi="Aloitan ymmärtämällä ongelman ja ihmiset, jotka käyttävät lopputulosta. Selkeä toimeksianto säästää viikkoja myöhemmin — opinnäytetyöni ja Savonian agentti alkoivat keskusteluista, eivät koodista.">I start by understanding the problem and the people who will use the thing. A clear brief saves weeks later — my thesis and the Savonia agent both began as conversations, not code.</p>
+          <p class="proc-type" data-proc-type></p>
+        </div></div></div>
+        <div class="proc-progress"></div>
+      </div>
+      <div class="proc-card" data-proc="1">
+        <button class="proc-head" type="button" aria-expanded="false"><span class="proc-num">02</span><span class="proc-name" data-en="Build" data-fi="Rakenna">Build</span><span class="proc-plus" aria-hidden="true">+</span></button>
+        <div class="proc-body"><div class="proc-inner"><div class="proc-content">
+          <p data-en="A working prototype first, then the real thing. Agents, RAG pipelines, perception systems — built in small pieces I can test as I go." data-fi="Ensin toimiva prototyyppi, sitten varsinainen tuote. Agentit, RAG-putket ja havaintojärjestelmät — rakennettuna pieninä osina, joita voin testata työn edetessä.">A working prototype first, then the real thing. Agents, RAG pipelines, perception systems — built in small pieces I can test as I go.</p>
+          <p class="proc-type" data-proc-type></p>
+        </div></div></div>
+        <div class="proc-progress"></div>
+      </div>
+      <div class="proc-card" data-proc="2">
+        <button class="proc-head" type="button" aria-expanded="false"><span class="proc-num">03</span><span class="proc-name" data-en="Test" data-fi="Testaa">Test</span><span class="proc-plus" aria-hidden="true">+</span></button>
+        <div class="proc-body"><div class="proc-inner"><div class="proc-content">
+          <p data-en="I try it with real inputs and real people, and I write down what breaks. Testing honestly is also what turned two of my projects into research papers." data-fi="Kokeilen sitä oikeilla syötteillä ja oikeilla ihmisillä ja kirjaan ylös, mikä hajoaa. Rehellinen testaus muutti myös kaksi projektiani tutkimusartikkeleiksi.">I try it with real inputs and real people, and I write down what breaks. Testing honestly is also what turned two of my projects into research papers.</p>
+          <p class="proc-type" data-proc-type></p>
+        </div></div></div>
+        <div class="proc-progress"></div>
+      </div>
+      <div class="proc-card" data-proc="3">
+        <button class="proc-head" type="button" aria-expanded="false"><span class="proc-num">04</span><span class="proc-name" data-en="Launch and refine" data-fi="Julkaise ja hio">Launch and refine</span><span class="proc-plus" aria-hidden="true">+</span></button>
+        <div class="proc-body"><div class="proc-inner"><div class="proc-content">
+          <p data-en="Ship it, watch how it is used, and keep refining. The Savonia agent improved over a year of small adjustments after launch." data-fi="Julkaise, seuraa käyttöä ja jatka hiomista. Savonian agentti parani vuoden aikana pienillä säädöillä julkaisun jälkeen.">Ship it, watch how it is used, and keep refining. The Savonia agent improved over a year of small adjustments after launch.</p>
+          <p class="proc-type" data-proc-type></p>
+        </div></div></div>
+        <div class="proc-progress"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 RESEARCH -->
+<section class="research" id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="mono sec-label" data-en="Research" data-fi="Tutkimus">Research</p>
+      <h2 data-en="Two papers<br><span class=&quot;tone&quot;>accepted in 2026</span>" data-fi="Kaksi artikkelia<br><span class=&quot;tone&quot;>hyväksytty vuonna 2026</span>">Two papers<br><span class="tone">accepted in 2026</span></h2>
+      <p class="sec-intro" data-en="Both grew out of projects above. Writing them up forced me to be honest about what worked and what didn't." data-fi="Molemmat syntyivät yllä olevista projekteista. Niiden kirjoittaminen pakotti minut olemaan rehellinen siitä, mikä toimi ja mikä ei.">Both grew out of projects above. Writing them up forced me to be honest about what worked and what didn't.</p>
+    </div>
+    <div class="bib">
+      <div class="bib-item reveal">
+        <p class="bib-num">[1]</p>
+        <div>
+          <h3 data-en="An agentic AI/RAG system converting Figma designs into WordPress themes" data-fi="Agenttipohjainen tekoäly/RAG-järjestelmä, joka muuttaa Figma-suunnitelmat WordPress-teemoiksi">An agentic AI/RAG system converting Figma designs into WordPress themes</h3>
+          <p class="bib-desc" data-en="Based on my bachelor's thesis at Ahooy Creative Oy, commissioned by Savonia UAS." data-fi="Perustuu opinnäytetyöhöni Ahooy Creative Oy:ssä, toimeksiantajana Savonia.">Based on my bachelor's thesis at Ahooy Creative Oy, commissioned by Savonia UAS.</p>
+        </div>
+        <p class="bib-conf">ICICA 2026<br>University of Cambridge, UK</p>
+      </div>
+      <div class="bib-item reveal">
+        <p class="bib-num">[2]</p>
+        <div>
+          <h3 data-en="INFOTRON — a voice-driven personal AI assistant" data-fi="INFOTRON — ääniohjattu henkilökohtainen tekoälyavustaja">INFOTRON — a voice-driven personal AI assistant</h3>
+          <p class="bib-desc" data-en="Built with Google AI Studio; explores what changes when you talk to an assistant instead of typing." data-fi="Rakennettu Google AI Studiolla; tutkii, mikä muuttuu, kun avustajalle puhutaan kirjoittamisen sijaan.">Built with Google AI Studio; explores what changes when you talk to an assistant instead of typing.</p>
+        </div>
+        <p class="bib-conf">ICT4SD 2026<br>Goa, India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-side reveal">
+        <p class="mono sec-label" data-en="About" data-fi="Tietoa minusta">About</p>
+        <h2 data-en="A bit about me<br><span class=&quot;tone&quot;>Kuopio, via Turku and Savonia</span>" data-fi="Hieman minusta<br><span class=&quot;tone&quot;>Kuopio, Turun ja Savonian kautta</span>">A bit about me<br><span class="tone">Kuopio, via Turku and Savonia</span></h2>
+      </div>
+      <div class="about-body reveal">
+        <p class="lede" data-en="I studied information technology at Savonia in Kuopio and finished in 2026. Along the way I ended up in three AI roles — building an agent for the university, writing my thesis on agentic AI for a creative agency, and working on computer vision in Turku." data-fi="Opiskelin tietotekniikkaa Savoniassa Kuopiossa ja valmistuin vuonna 2026. Matkan varrella päädyin kolmeen tekoälytehtävään — rakentamaan agenttia ammattikorkeakoululle, kirjoittamaan opinnäytetyötä agenttipohjaisesta tekoälystä luovalle toimistolle ja työskentelemään konenäön parissa Turussa.">I studied information technology at Savonia in Kuopio and finished in 2026. Along the way I ended up in three AI roles — building an agent for the university, writing my thesis on agentic AI for a creative agency, and working on computer vision in Turku.</p>
+        <p data-en="I like work that ends as something a person can open and use: a theme, a report, an assistant, a camera that recognises what it sees. Research matters to me too — two of my projects became conference papers in 2026." data-fi="Pidän työstä, joka päättyy johonkin, jonka ihminen voi avata ja ottaa käyttöön: teemaan, raporttiin, avustajaan tai kameraan, joka tunnistaa näkemänsä. Myös tutkimus on minulle tärkeää — kahdesta projektistani tuli konferenssiartikkeleita vuonna 2026.">I like work that ends as something a person can open and use: a theme, a report, an assistant, a camera that recognises what it sees. Research matters to me too — two of my projects became conference papers in 2026.</p>
+        <p data-en="I work in English every day. My Finnish is still elementary and improving, so you'll find this site in English and Finnish — use the toggle at the top." data-fi="Työskentelen englanniksi joka päivä. Suomeni on vielä alkeistasolla ja kehittyy, joten tämä sivusto on englanniksi ja suomeksi — käytä yläreunan valintaa.">I work in English every day. My Finnish is still elementary and improving, so you'll find this site in English and Finnish — use the toggle at the top.</p>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="when" data-en="Apr–Jul 2026" data-fi="huhti–heinä 2026">Apr–Jul 2026</div>
+            <div>
+              <h3 data-en="AI Perception Intern" data-fi="Tekoälyhavaintojen harjoittelija">AI Perception Intern</h3>
+              <div class="org" data-en="University of Turku" data-fi="Turun yliopisto">University of Turku</div>
+              <p data-en="Computer vision with YOLO11n, OpenCV, RealSense depth cameras, ROS and Jetson hardware." data-fi="Konenäköä YOLO11n:llä, OpenCV:llä, RealSense-syvyyskameroilla, ROS:lla ja Jetson-laitteistolla.">Computer vision with YOLO11n, OpenCV, RealSense depth cameras, ROS and Jetson hardware.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="when" data-en="Jan–Apr 2026" data-fi="tammi–huhti 2026">Jan–Apr 2026</div>
+            <div>
+              <h3 data-en="Bachelor's Thesis Researcher" data-fi="Opinnäytetyön tutkija">Bachelor's Thesis Researcher</h3>
+              <div class="org" data-en="Ahooy Creative Oy, commissioned by Savonia UAS" data-fi="Ahooy Creative Oy, toimeksiantajana Savonia">Ahooy Creative Oy, commissioned by Savonia UAS</div>
+              <p data-en="An agentic AI pipeline that converts Figma designs into deployable WordPress themes." data-fi="Agenttipohjainen tekoälyputki, joka muuttaa Figma-suunnitelmat käyttöön otettaviksi WordPress-teemoiksi.">An agentic AI pipeline that converts Figma designs into deployable WordPress themes.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="when" data-en="Jun 2025–May 2026" data-fi="kesä 2025–touko 2026">Jun 2025–May 2026</div>
+            <div>
+              <h3 data-en="AI Agent Developer" data-fi="Tekoälyagenttien kehittäjä">AI Agent Developer</h3>
+              <div class="org">Savonia University of Applied Sciences</div>
+              <p data-en="Built a Microsoft Copilot Studio agent for Savonia UAS." data-fi="Rakensin Microsoft Copilot Studio -agentin Savonialle.">Built a Microsoft Copilot Studio agent for Savonia UAS.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="when" data-en="Sep 2023–Jun 2026" data-fi="syys 2023–kesä 2026">Sep 2023–Jun 2026</div>
+            <div>
+              <h3 data-en="BEng in Information Technology" data-fi="Insinööri (AMK), tietotekniikka">BEng in Information Technology</h3>
+              <div class="org">Savonia University of Applied Sciences</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-line">
+          <span class="mono" data-en="Tools I use" data-fi="Työkalut, joita käytän">Tools I use</span>
+          <p>Python <span class="sep">·</span> LangChain <span class="sep">·</span> RAG / ChromaDB <span class="sep">·</span> <span data-en="LLM &amp; agentic AI" data-fi="LLM- ja agenttipohjainen tekoäly">LLM &amp; agentic AI</span> <span class="sep">·</span> Microsoft Copilot Studio <span class="sep">·</span> YOLO11n <span class="sep">·</span> OpenCV <span class="sep">·</span> RealSense <span class="sep">·</span> ROS <span class="sep">·</span> Jetson <span class="sep">·</span> <span data-en="Full-stack development" data-fi="Full stack -kehitys">Full-stack development</span> <span class="sep">·</span> WordPress <span class="sep">·</span> Figma API</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <p class="mono sec-label" data-en="Contact" data-fi="Yhteystiedot" data-style="v234">Contact</p>
+    <h2 data-en="Want to build something<br><span class=&quot;tone&quot;>with <em>AI?</em></span>" data-fi="Haluatko rakentaa jotain<br><span class=&quot;tone&quot;><em>tekoälyllä?</em></span>">Want to build something<br><span class="tone">with <em>AI?</em></span></h2>
+    <p class="lead" data-en="I’m based in Kuopio and open to AI engineering, software development and research roles. Email me or connect on LinkedIn." data-fi="Asun Kuopiossa ja etsin töitä tekoälyn, ohjelmistokehityksen ja tutkimuksen parissa. Ota yhteyttä sähköpostilla tai LinkedInissä.">I’m based in Kuopio and open to AI engineering, software development and research roles. Email me or connect on LinkedIn.</p>
+    <div class="contact-links">
+      <a href="https://github.com/CreationSN" target="_blank" rel="noopener">
+        <span class="cl-name">GitHub — CreationSN ↗</span>
+        <span class="cl-note" data-en="Code &amp; projects" data-fi="Koodi ja projektit">Code &amp; projects</span>
+      </a>
+<a href="mailto:sandeshneupane2055@gmail.com">sandeshneupane2055@gmail.com ↗</a><a href="https://www.linkedin.com/in/sandeshneupane2055/">LinkedIn ↗</a>      <a href="https://www.theseus.fi/handle/10024/916300" target="_blank" rel="noopener">
+        <span class="cl-name" data-en="Thesis on Theseus ↗" data-fi="Opinnäytetyö Theseuksessa ↗">Thesis on Theseus ↗</span>
+        <span class="cl-note" data-en="Figma-to-WordPress AI" data-fi="Figma–WordPress-tekoäly">Figma-to-WordPress AI</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<canvas class="dissolve dissolve-footer" id="dissolveFooter" aria-hidden="true"></canvas>
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Sandesh Neupane — <span data-en="Kuopio, Finland" data-fi="Kuopio, Suomi">Kuopio, Finland</span></span>
+    <a href="mailto:sandeshneupane2055@gmail.com">Email ↗</a>
+    <a href="#home" data-en="Back to top ↑" data-fi="Takaisin ylös ↑">Back to top ↑</a>
+  </div>
+</footer>
+
+<dialog id="projectDialog" aria-labelledby="dialogTitle">
+  <button class="dialog-close" id="dialogClose" type="button" data-aria-en="Close" data-aria-fi="Sulje" aria-label="Close">✕</button>
+  <div class="dialog-visual" id="dialogVisual" aria-hidden="true"></div>
+  <div class="dialog-body" id="dialogBody">
+    <div class="cat" id="dialogCat"></div>
+    <h2 id="dialogTitle"></h2>
+    <div class="dialog-meta">
+      <div><span class="mono" data-en="Brief" data-fi="Toimeksianto">Brief</span><p id="dialogBrief"></p></div>
+      <div><span class="mono" data-en="My role" data-fi="Roolini">My role</span><p id="dialogRole"></p></div>
+    </div>
+    <section class="case-sec">
+      <h3><span class="case-num">01</span><span data-en="The problem I solved" data-fi="Ongelma, jonka ratkaisin">The problem I solved</span></h3>
+      <p id="dialogProblem"></p>
+    </section>
+    <section class="case-sec">
+      <h3><span class="case-num">02</span><span data-en="How I worked" data-fi="Miten työskentelin">How I worked</span></h3>
+      <ol class="case-steps" id="dialogSteps"></ol>
+    </section>
+    <section class="case-sec">
+      <h3><span class="case-num">03</span><span data-en="Tools I used" data-fi="Käyttämäni työkalut">Tools I used</span></h3>
+      <ul class="tool-chips" id="dialogTools"></ul>
+    </section>
+    <section class="case-sec">
+      <h3><span class="case-num">04</span><span data-en="Skills I learned" data-fi="Oppimani taidot">Skills I learned</span></h3>
+      <ul class="skill-list" id="dialogSkills"></ul>
+    </section>
+    <section class="case-sec">
+      <h3><span class="case-num">05</span><span data-en="Outcome" data-fi="Lopputulos">Outcome</span></h3>
+      <p id="dialogOutcome"></p>
+      <div class="case-outcome-link" id="dialogLink"></div>
+    </section>
+    <div class="dialog-actions" id="dialogActions"></div>
+  </div>
+</dialog>
+
+
 <button class="ask launcher" aria-controls="chat" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-12 8.6L3 22l1.6-5.3A9 9 0 1 1 21 11.5Z"/><path d="M8 10h8m-8 4h5"/></svg><span>Ask AI</span></button>
 <dialog id="chat" aria-label="Portfolio assistant"><div class="top"><b>✦ &nbsp; Ask about Sandesh</b><button aria-label="Close">×</button></div>
 <div id="log" aria-live="polite"><p>What would you like to know? I use Sandesh’s portfolio and link to the relevant sections.</p><button>What does he do now?</button><button>Tell me about his robotics work</button><button>How did he use RAG?</button></div>

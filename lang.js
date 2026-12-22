@@ -1,6 +1,5 @@
-const lang=new URLSearchParams(location.search).get('lang')==='fi'?'fi':new URLSearchParams(location.search).get('lang')==='ne'?'ne':'en'
-const fi=lang==='fi',en=lang==='en',select=document.querySelector('select')
-select.value=lang;select.onchange=()=>location.search='?lang='+select.value
+const lang=new URLSearchParams(location.search).get('lang')==='fi'?'fi':'en'
+const fi=lang==='fi',en=!fi
 document.documentElement.lang=lang
 const fallback=en?'':fi?'Tietoa ei löydy portfoliosta. Ota yhteyttä Sandeshiin.':'यो जानकारी पोर्टफोलियोमा छैन। सन्देशलाई सम्पर्क गर्नुहोस्।'
 const viewLabel=en?'View work':fi?'Katso työ':'काम हेर्नुहोस्'
@@ -41,7 +40,7 @@ Graafinen suunnittelija|Suunnitteli asiakkaiden logoja, esitteitä ja verkkograf
 function translatePage(){
 if(en)return
 const labels=ui.split('|').filter((_,i)=>i>=5 && i!==11)
-document.querySelectorAll('.hero small:not(.cv small),.hero h3,.hero p,.hero .actions>*:not(.cv),h2,#research h3,#research a,footer p,footer .signature a,.top b,#log>*').forEach((el,i)=>{el.firstChild.textContent=labels[i]})
+document.querySelectorAll('#chat .top b,#log>*').forEach((el,i)=>el.textContent=['Kysy Sandeshista','Mitä haluaisit tietää?','Mitä hän tekee nyt?','Kerro robotiikkatyöstä','Miten hän käytti RAG-tekniikkaa?'][i])
 $('input').placeholder=labels.at(-1)
 const copy=(fi?'Vastaa ostajan kysymyksiin|Tekoälyavustaja auttaa vertailemaan tuotteita oppaiden ja ehtojen perusteella ja ohjaa tarvittaessa asiakaspalveluun.|Automatisoi rutiinit|Yhdistän suunnittelutyökalut ja yrityksen järjestelmät, jotta tiimi voi keskittyä tiedon kopioinnin sijaan tulosten tarkistamiseen.|Lisää yhteydenottoja|Suunnittelen mobiilisivuja, joilta asiakas pääsee helposti tarjouspyyntöön tai ajanvaraukseen.|Konenäkö käytäntöön|Rakennan laitteella toimivia prototyyppejä, jotka tunnistavat ihmisiä ja mittaavat etäisyyksiä.':'ग्राहकका प्रश्नको जवाफ|एआई सहायकले उत्पादनका विवरण र नीतिका आधारमा विकल्प तुलना गर्न र आवश्यक पर्दा टोलीसँग जोडिन सघाउँछ।|दोहोरिने काम स्वचालित बनाऔँ|डिजाइन र व्यावसायिक प्रणाली जोडेर विवरण सार्ने समय बचाउँछु।|ग्राहकको सोधपुछ बढाऔँ|मोबाइलबाटै मूल्य सोध्न वा भेटको समय लिन सहज हुने वेबसाइट बनाउँछु।|कम्प्युटर भिजन|उपकरणमै मानिस चिन्ने र दूरी नाप्ने प्रणालीका नमुना बनाउँछु।').split('|')
 services.forEach((s,i)=>s.splice(0,2,...copy.slice(i*2,i*2+2)))
@@ -70,8 +69,7 @@ Nepsay Mart|अस्ट्रेलियामा WooCommerce पसल र �
 अनुभव|सन् २०२१ देखि नेपालमा ग्राफिक डिजाइन, वेब परियोजना र फिनल्यान्डमा एआई अनुसन्धान।`
 lines.split('\n').forEach((l,i)=>{[facts[i][0],facts[i][2]]=l.split('|')})
 facts[14][0]=fi?'Yrityksen kasvu':'व्यवसाय वृद्धि'
-facts[14][2]=$('.hero p').textContent
-document.querySelectorAll('em,.a2 strong').forEach((el,i)=>el.textContent=(fi?['Mikä paketti sopii meille?','✦ Vertaillaan.','Pyydä tarjous ↗']:['कुन योजना ठीक होला?','✦ तुलना गरौँ।','मूल्य सोध्नुहोस् ↗'])[i])
+facts[14][2]=$('.hero-intro').textContent
 }
 function expand(q){
 if(/nyt|अहिले|current|\bnow\b/i.test(q))return 'currently'
@@ -101,16 +99,3 @@ if(!en){
 }
 document.querySelector('[property="og:title"]').content=document.title
 document.querySelector('[property="og:description"]').content=document.querySelector('meta[name="description"]').content
-
-const processCopy={
- fi:['Näin työskentelen','Tavoite','Käymme läpi yhden työtehtävän ja sovimme, mitä parannamme. Tavoite voi olla esimerkiksi käsin tehtävien korjausten vähentäminen.',
- 'Prototyyppi','Rakennan tiiminne esimerkin pohjalta pienen toimivan version, jota pääsette kokeilemaan.',
- 'Yhteinen testaus','Vertaamme tuloksia nykyiseen työtapaan ja selvitämme, missä tarvitaan ihmisen tarkistusta.',
- 'Käyttöönotto','Liitän ratkaisun työkaluihinne, opastan tiimiä ja parannan toteutusta palautteen perusteella.'],
- ne:['म कसरी काम गर्छु','लक्ष्य तय गर्ने','हामी एउटा कामको प्रक्रिया हेर्छौँ र सफलता कसरी मापन गर्ने तय गर्छौँ। उदाहरणका लागि, हातैले गर्नुपर्ने सुधार घटाउने।',
- 'नमुना बनाउने','तपाईंको टोलीको वास्तविक उदाहरण लिएर म परीक्षण गर्न मिल्ने सानो नमुना बनाउँछु।',
- 'सँगै परीक्षण गर्ने','हामी नतिजालाई हालको कामसँग तुलना गर्छौँ र कहाँ मानवीय जाँच चाहिन्छ भनेर हेर्छौँ।',
- 'प्रयोग र सुधार','म समाधानलाई तपाईंका उपकरणसँग जोड्छु, टोलीलाई चलाउन सिकाउँछु र प्रतिक्रियाका आधारमा सुधार गर्छु।']
-}
-if(!en)document.querySelectorAll('#process h3,#process h4,#process p').forEach((el,i)=>el.textContent=processCopy[lang][i])
-document.querySelector('.cv span').textContent=en?'Download CV':fi?'Lataa CV':'सीभी डाउनलोड गर्नुहोस्'

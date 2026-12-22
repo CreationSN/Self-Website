@@ -89,22 +89,16 @@ const copyForPage=profileCopy[lang]
 function renderCareer(){
  const c=copyForPage
  const add=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
- $('#work .lead').textContent=c.lead
- $('#story').textContent=c.story
- document.querySelectorAll('article a').forEach((a,i)=>a.textContent=c.projects[i]+' ↘')
  const soft=$('#soft')
  add(soft,'h2',c.soft)
  add(soft,'p',c.intro)
  const list=add(soft,'ul','')
  c.points.forEach(point=>{const [key,example]=point.split(' — ');const li=add(list,'li','');add(li,'b',key);add(li,'p',example)})
- $('footer h2').textContent=c.footer
- $('footer p').textContent=c.pitch
- $('footer .primary').textContent=c.email+' ↗'
  for(const [i,[org,job,date,place,,url]] of roles.entries()){
   const [first,second,skills]=contributions[lang][i]
   const row=add($('#jobs'),'details','')
   row.id='job'+i
-  row.open=true
+  row.open=false
   const head=add(row,'summary','')
   add(head,'time',date);add(head,'b',org);add(head,'span',job)
   const body=add(row,'div','')
@@ -117,3 +111,4 @@ function renderCareer(){
   if(url && url.startsWith('https://'))add(body,'a',c.project+' ↗').href=url
  }
 }
+
