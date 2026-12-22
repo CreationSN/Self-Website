@@ -456,7 +456,7 @@ dialog[open]{display:flex;flex-direction:column}
  .launcher{padding:13px}
  .launcher span{position:absolute;clip-path:inset(50%);white-space:nowrap}
  #chat{bottom: max(10px,env(safe-area-inset-bottom))}
- nav a:nth-child(3){display:inline}
+}
 #jobs details ul{padding-left:20px;max-width:720px;line-height:1.6}
 #jobs details li+li{margin-top:5px}
 #jobs details li::marker{color:var(--blue)}
@@ -506,3 +506,5 @@ body.loading .launcher,[hidden]{display:none!important}
 
 @media(max-width:560px){.sec-head{column-gap:0;grid-template-columns:repeat(12,minmax(0,1fr))}.sec-head h2,h2,h3{overflow-wrap:anywhere}.sec-head>*{min-width:0}}
 @media(max-width:560px){.about-grid{column-gap:0;grid-template-columns:repeat(12,minmax(0,1fr))}}
+
+.hero-portrait figcaption{display:none}#experience h2,#soft h2{font-size:clamp(2rem,4vw,3.4rem)}
