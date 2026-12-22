@@ -48,12 +48,16 @@ for(const [code,rows] of Object.entries(localized)){
  rows[7][3]='work'
 }
 let lastCase=null,customAnswer=false
-function respond(raw){const facts=localized[replyLang=detect(raw)]||windowFacts;
+function respond(raw,choice){const facts=localized[replyLang=detect(raw)]||windowFacts;
  const q=raw.toLowerCase().trim()
  customAnswer=true
+ const previous=nextTurn
+ nextTurn=null
  const info=(id,content)=>[[facts[id][0], '',content,facts[id][3]]]
  const reference=(id,facts)=>pick('Relevant work','Esimerkki','सम्बन्धित काम')+' — '+facts[id][2]
  if(/infotron|icica|ict4sd|publication|papers|julkaisu|प्रकाशन/.test(q))return [facts[4]];if(!q||/password|private address|secret|salasana|पासवर्ड/.test(q))return []
+ const conversation=projectReply(q,choice,previous)
+ if(conversation){lastCase=null;return conversation}
  if(/^(hi|hello|hey|moi|hei|नमस्ते)[!. ]*$/.test(q))return info(0,facts[0][2]+' '+pick('What would you like to build?','Mitä haluaisit rakentaa?','तपाईं के बनाउन चाहनुहुन्छ?'))
  if(intents[0][0].test(q))return info(6,pick('Rates and availability are not listed. Send your goal, budget and timeline to ','Hintoja tai saatavuutta ei ole ilmoitettu. Lähetä tavoite, budjetti ja aikataulu osoitteeseen ','शुल्क र उपलब्धता यहाँ उल्लेख छैन। लक्ष्य, बजेट र समयसीमा पठाउनुहोस् — ')+'sandeshneupane2055@gmail.com')
  if(intents[1][0].test(q))return [facts[6]]
@@ -104,10 +108,55 @@ log.insertBefore(suggestion,log.querySelector('button'))
 function detect(raw){
  const q=raw.toLowerCase()
  if(/[ऀ-ॿ]/.test(q))return 'ne'
- if(/[äö]|\b(moi|hei|miten|mita|kuka|missä|mitka|kuinka|onko|kerro|voiko|voisitko|haluan|anna|yrity|paljon|osaaminen|taidot|taito|opinnot|koulutus|yhteys|kokemus|suomi|hinta|tarvitsen|osaat|miten)/.test(q))return 'fi'
- if(/\b(hi|hello|who|what|how|where|why|can|does|tell|which|business|example|contact|help|i|my|his|skills|tools|about|experience|pricing|projects)\b/.test(q))return 'en'
- return lastCase?replyLang:lang
+ if(/[äö]|\b(moi|hei|osaako|tunteeko|vektoritieto|miten|mita|kuka|missä|mitka|kuinka|onko|kerro|voiko|voisitko|haluan|anna|yrity|paljon|osaaminen|taidot|taito|opinnot|koulutus|yhteys|kokemus|suomi|hinta|tarvitsen|osaat|miten)/.test(q))return 'fi'
+ if(/\b(hi|hello|do|has|who|what|how|where|why|can|does|tell|which|business|example|contact|help|i|my|his|skills|tools|about|experience|pricing|projects)\b/.test(q))return 'en'
+ return lastCase||nextTurn?replyLang:lang
 }
 
 
 
+
+// Only associate a tool with projects documented in the portfolio.
+let nextTurn=null, pendingChoice=null
+const topics=[
+ ['vector',/vector\s*(data\s*base|db|store|search)|vektori(tieto|kanta|haku|hakuun)|chroma\s*db/,'ChromaDB','ChromaDB:tä'],
+ ['rag',/\brag(?:ia|in|illa|issa|ista)?\b|retrieval[ -]augmented|hakua hyödyntäv/,'RAG','RAG-menetelmää'],
+ ['python',/\bpython/,'Python','Pythonia'],
+ ['langchain',/langchain/,'LangChain','LangChainia'],
+ ['vision',/computer vision|konenä|yolo|opencv|realsense|grafana|roboti|tietokonenä/,'computer vision','konenäköä'],
+ ['copilot',/copilot|savo info/,'Copilot Studio','Copilot Studiota']
+]
+function projectReply(q,choice,previous){
+ if(replyLang==='ne'||/my business|my company|our team|for us|yrityks|meille|my shop|our business|salary|years|vuotta|certifi|pinecone|weaviate|milvus|qdrant|pgvector/.test(q))return
+ const t=(a,b)=>replyLang==='fi'?b:a
+ const topic=topics.find(row=>row[1].test(q))
+ const continuing=previous&&!topic&&/^(yes|yeah|yep|sure|please|show me|tell me more|which projects?( did he use it in)?|where( did he use it)?|what project|how did he use it|kyllä|joo|näytä|kerro lisää|missä( projektissa)?|millä|miten hän käytti sitä)([?.!\s,]|please|kiitos)*$/.test(q)
+ let id=choice?.id||(continuing?previous.id:topic?.[0])
+ if(!id)return
+ const ask=(id,en,fi)=>{nextTurn={id,label:t(en,fi)}}
+ const answer=(text,link,target)=>[[link,'',text,target]]
+ const thesis=t('Explore the Figma-to-WordPress project','Tutustu Figma–WordPress-projektiin')
+ const project=text=>answer(text,thesis,'job4')
+ if(!choice&&!continuing&&topic&&/^(do(es)? |has |is |can |did |osaako|tunteeko|onko|käyttikö|käyttääkö|hallitseeko)/.test(q)&&!/which|where|how |project|projekti|missä|miten/.test(q)){
+  ask(id,'Which project did he use '+topic[2]+' in?','Missä projektissa hän käytti '+topic[3]+'?')
+  const intro=id==='vector'?t('Yes. Sandesh has worked with ChromaDB, a vector database that helps find relevant text even when the wording is different.','Kyllä. Sandesh on käyttänyt ChromaDB-vektoritietokantaa. Sen avulla voi löytää aiheeseen liittyvää tekstiä, vaikka hakusanat olisivat erilaisia.'):t('Yes. Sandesh has hands-on experience with '+topic[2]+'.','Kyllä. Sandesh on käyttänyt työssään '+topic[3]+'.')
+  return [['','',intro,'']]
+ }
+ if(id==='vector'){
+  ask('rag','How did he use RAG?','Miten hän käytti RAG-menetelmää?')
+  return project(t('He used ChromaDB in his thesis project for Ahooy Creative Oy. When the system needed to turn a Figma design into WordPress blocks, it searched ChromaDB for relevant documentation. The AI then used those passages to write the code.','Sandesh käytti ChromaDB:tä Ahooy Creative Oy:lle tekemässään opinnäytetyössä. Kun järjestelmä muunsi Figma-suunnitelman WordPress-lohkoiksi, se haki ChromaDB:stä työhön sopivat ohjeet. Tekoäly kirjoitti koodin niiden pohjalta.'))
+ }
+ if(id==='rag'){
+  ask('result','What did the system produce?','Mitä järjestelmä tuotti?')
+  return [...project(t('Sandesh used RAG to give the AI the right instructions before it wrote code. In his Figma-to-WordPress project, LangChain retrieved relevant documentation from ChromaDB. The AI used it to generate editable WordPress blocks.\n\nHe also explored how AI agents can use RAG to automate software design in his ICICA 2026 research.','Sandesh käytti RAG-menetelmää, jotta tekoäly sai tarvittavat ohjeet ennen koodin kirjoittamista. Figma–WordPress-projektissa LangChain haki ohjeet ChromaDB:stä. Niiden avulla tekoäly loi muokattavia WordPress-lohkoja.\n\nICICA 2026 -tutkimuksessaan hän tarkasteli myös sitä, miten tekoälyagentit voivat hyödyntää RAG-menetelmää ohjelmistosuunnittelun automatisoinnissa.')), [t('Read about the research','Tutustu tutkimukseen'),'','','research']]
+ }
+ if(id==='result')return project(t('It generated code for 14 types of page sections. Editors could then update the content in WordPress using Gutenberg blocks.','Järjestelmä tuotti koodia 14 erilaiselle sivuosiolle. Sisällöntuottajat pystyivät muokkaamaan niitä WordPressin Gutenberg-editorissa.'))
+ if(id==='vision'){
+  ask('alerts','How did the alerts work?','Miten hälytykset toimivat?')
+  return answer(t('At the University of Turku, Sandesh helped a TRON robot detect people and estimate how far away they were. He combined YOLO11n with an Intel RealSense depth camera and displayed readings in Grafana.','Turun yliopistossa Sandesh kehitti TRON-robotille kyvyn havaita ihmisiä ja arvioida etäisyyksiä. Hän yhdisti YOLO11n-mallin Intel RealSense -syvyyskameraan ja näytti mittaustulokset Grafanassa.'),'TRON · '+t('University of Turku','Turun yliopisto'),'job2')
+ }
+ if(id==='alerts')return answer(t('When the system detected fire or smoke, it sent an email alert automatically. Sandesh tested the alerts in the lab.','Kun järjestelmä havaitsi tulta tai savua, se lähetti automaattisesti sähköpostihälytyksen. Sandesh testasi hälytyksiä laboratoriossa.'),'TRON','job2')
+ if(id==='copilot')return answer(t('He built Savo Info Agent in Microsoft Copilot Studio. It uses Savonia’s own resources to answer students’ questions about courses and campus services.','Hän rakensi Savo Info Agentin Microsoft Copilot Studiolla. Se vastaa opiskelijoiden kysymyksiin kursseista ja kampuksen palveluista Savonian omien aineistojen pohjalta.'),'Savo Info Agent','job3')
+ ask('rag','How did he use RAG?','Miten hän käytti RAG-menetelmää?')
+ return project(t('Sandesh built his Figma-to-WordPress pipeline in Python. He used LangChain to connect the AI agents to documentation in ChromaDB so they could generate WordPress code.','Sandesh toteutti Figma–WordPress-työkalun Pythonilla. LangChainin avulla tekoälyagentit hakivat ChromaDB:stä ohjeita WordPress-koodin tuottamiseen.'))
+}

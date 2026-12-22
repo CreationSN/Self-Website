@@ -59,10 +59,19 @@ e.preventDefault()
 const q=input.value.trim()
 if(!q)return
 message(q,'user');input.value='';input.focus()
-const matches=respond(q)
+const choice=pendingChoice
+pendingChoice=null
+log.querySelectorAll('[data-follow]').forEach(button=>button.remove())
+const matches=respond(q,choice)
 const answer=message(matches.length?matches.map(m=>m[2]).join('\n\n'):pick('I couldn’t find that in the portfolio. Please contact Sandesh directly.','Tietoa ei löydy portfoliosta. Ota yhteyttä Sandeshiin.','यो जानकारी पोर्टफोलियोमा छैन। सन्देशलाई सम्पर्क गर्नुहोस्।'))
 for(const [title,,,id] of matches.length?matches:[localized[replyLang][6]]){
-const link=document.createElement('a');link.textContent=title+' ↗';link.href='#'+id;link.onclick=()=>{if(location.hash===link.hash)reveal()};log.append(link)}
+if(!id)continue;const link=document.createElement('a');link.textContent=title+' ↗';link.href='#'+id;link.onclick=()=>{if(location.hash===link.hash)reveal()};log.append(link)}
+if(nextTurn){
+ const turn=nextTurn,button=document.createElement('button')
+ button.type='button';button.dataset.follow=turn.id;button.textContent=turn.label
+ button.onclick=e=>{e.stopPropagation();pendingChoice=turn;input.value=turn.label;$('#chat form').requestSubmit();input.focus()}
+ log.append(button)
+}
 answer.scrollIntoView({block:'nearest'})
 log.scrollTop=log.scrollHeight
 // Use a readily available on-device model only. No prompts leave the browser.
