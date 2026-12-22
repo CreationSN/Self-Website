@@ -508,3 +508,4 @@ body.loading .launcher,[hidden]{display:none!important}
 @media(max-width:560px){.about-grid{column-gap:0;grid-template-columns:repeat(12,minmax(0,1fr))}}
 
 .hero-portrait figcaption{display:none}#experience h2,#soft h2{font-size:clamp(2rem,4vw,3.4rem)}
+#soft.wrap{padding-top:clamp(48px,6vw,80px)}
