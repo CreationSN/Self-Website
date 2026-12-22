@@ -1,7 +1,7 @@
 // Page-local memory. Keep subject IDs only, never store visitor messages.
 let currentSubject=null, priorSubject=null
-function respond(raw,choice){
- const result=answerQuestion(raw,choice)
+function respond(raw,choice,restoreLanguage){
+ const result=answerQuestion(raw,choice,restoreLanguage)
  const targets=[...new Set(result.map(r=>r[3]).filter(id=>/^(job\d+|case:\w+)$/.test(id)))]
  // The topic changes on a specific answer, not on a greeting or a list of suggestions.
  const subject=targets.length===1?targets[0]:null

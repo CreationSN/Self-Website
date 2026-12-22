@@ -48,7 +48,7 @@ for(const [code,rows] of Object.entries(localized)){
  rows[7][3]='work'
 }
 let lastCase=null,customAnswer=false
-function answerQuestion(raw,choice){const facts=localized[replyLang=detect(raw)]||windowFacts;
+function answerQuestion(raw,choice,restoreLanguage){const facts=localized[replyLang=restoreLanguage||detect(raw)]||windowFacts;
  const q=raw.toLowerCase().trim()
  customAnswer=true
  const previous=nextTurn

@@ -509,3 +509,9 @@ body.loading .launcher,[hidden]{display:none!important}
 
 .hero-portrait figcaption{display:none}#experience h2,#soft h2{font-size:clamp(2rem,4vw,3.4rem)}
 #soft.wrap{padding-top:clamp(48px,6vw,80px)}
+
+#chat .top #clearChat{width:auto;min-width:fit-content;padding:0 10px;margin-left:auto;font-size:13px;color:var(--rust-dark)}
+#chat .top button:first-of-type{order:2;flex:none}
+#chat .top b{font-size:15px;line-height:1.2}
+body.loading #chat[open]{display:none}
+@media(max-width:390px){#chat .top{padding:8px;gap:4px}#chat .top b{font-size:14px}}
