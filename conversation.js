@@ -1,3 +1,46 @@
+// Page-local memory. Keep subject IDs only, never store visitor messages.
+let currentSubject=null, priorSubject=null
+function respond(raw,choice){
+ const result=answerQuestion(raw,choice)
+ const targets=[...new Set(result.map(r=>r[3]).filter(id=>/^(job\d+|case:\w+)$/.test(id)))]
+ // The topic changes on a specific answer, not on a greeting or a list of suggestions.
+ const subject=targets.length===1?targets[0]:null
+ if(subject&&subject!==currentSubject){
+  priorSubject=currentSubject
+  currentSubject=subject
+ }else if(!subject&&(targets.length>1||result.some(r=>['experience','work','what','soft'].includes(r[3])))){
+  currentSubject=priorSubject=null
+ }
+ return result
+}
+
+function contextualTurn(q,soft,tools){
+ if(/my business|our company|yritykseni|yritystäni|yrityksemme|kasv|help us|help me|hey\s?brighty|contact|yhteys|salary|palkka|password|secret/.test(q))return
+ const previous=/previous (one|role|project|company)|one before|edellis/.test(q)
+ const subject=previous?priorSubject:currentSubject
+ const people=soft||/soft.?skill|teamwork|collaborat|communicat|yhteistyö|tiimissä|viestintä/.test(q)
+ const technical=tools||/technolog|tech\b|software|programming language|libraries|database|^stack\b|technical skills|hard skills|skills did|skills were|taitoja|käytet|käyttikö|käytti|teknis|tietokant|ohjelmointi|tekniik/.test(q)
+ const task=/what (did|does) (he|sandesh) (do|build|create|work on)|responsibilit|his role|his contribution|his tasks|what was (it|that)|mitä (hän|sandesh) (teki|rakensi|toteutti)|tehtäv|vastuu|rooli|tell me more about (it|that)|kerro lisää siitä/.test(q)
+ const ref=/\b(there|it|that|this|those|then|here)\b|siellä|tuolla|siinä|siihen|siitä|kyseis|tuossa|tässä/.test(q)||previous
+ const date=/when did|how long|milloin|kuinka kauan/.test(q)
+ const outcome=/outcome|result|impact|lopputulos|tulok|tulos/.test(q)
+ if(!people&&!technical&&!task&&!date&&!outcome)return
+ if(!ref&&!/^(and |entä |what |which |how |his |did |tools|tech|stack|software|skills|mitä |mitkä |miten |työkalu|teknolog|millä |soft skills)/.test(q))return
+ if(!subject)return ref?'clarify:':null
+ if(subject.startsWith('job')){
+  const id=subject.slice(3)
+  return (people?'people:':date?'dates:':technical?'tools:':'role:')+id
+ }
+ const id=subject.slice(5)
+ if(people||date){
+  const role={tron:2,copilot:3,figma:4}[id]
+  if(role!=null)return (people?'people:':'dates:')+role
+  return 'unknown:'+id
+ }
+ return (technical?'stack:':outcome?'outcome:':'case:')+id
+}
+
+
 let portfolioProjects={}
 // Read the same role, skill and project data as the visible portfolio.
 const employers=[
@@ -46,6 +89,12 @@ function portfolioReply(q,choice,previous){
  const options=previous?[previous,...previous.others||[]]:[]
  const typed=options.find(o=>o.label.toLowerCase().replace(/[?.!]$/,'')===q.replace(/[?.!]$/,''))
  let cmd=choice||typed
+ // Resolve typed follow-ups even when the previous answer offered no matching button.
+ const namedTopic=topics.some(t=>t[1].test(q))||/wordpress|stripe|docker|fastapi|javascript|php|html|figma|thesis|opinnäyt|hey\s?brighty/.test(q)
+ if(!cmd&&org<0&&!key&&!namedTopic){
+  const follow=contextualTurn(q,soft,tools)
+  if(follow)cmd=action(follow,q)
+ }
  if(!cmd&&previous?.id.includes(':')&&org<0&&!key){
   if(/^(yes|sure|yes please|please|show me|tell me more|kyllä|joo|kerro lisää|näytä)[.!? ]*$/.test(q))cmd=previous
   else if(soft)cmd=options.find(o=>o.id.startsWith('people:'))
@@ -65,6 +114,10 @@ function portfolioReply(q,choice,previous){
  if(!intent&&org<0&&!key&&(business||sector>=0&&/could|can he help|can you help|voisi|auttaa|our |my |^more |^more$|^lisää |^automate|^sales|^support|^marketing|^myynti|^asiakaspalvelu|^automaatio/.test(q))){
   intent=sector<0?'growth':'plan';value=sector
  }
+ if(intent==='clarify'){
+  offer(action('projects:',say('Show projects','Näytä projektit')))
+  return row(say('Which company or project do you mean? You can type its name.','Mitä yritystä tai projektia tarkoitat? Voit kirjoittaa sen nimen.'),say('Experience','Työkokemus'),'experience')
+ }
  if(intent==='growth'){
   offer(plan(4),plan(0),plan(1))
   return row(say('Where are you losing time or customers? Sandesh could help visitors choose a service, answer routine questions from your own guides or automate follow-up work. Which goal matters most to you?','Missä aikaa kuluu tai asiakkaita jää matkan varrelle? Sandesh voisi auttaa kävijöitä valitsemaan palvelun, vastata kysymyksiin ohjeidenne pohjalta tai automatisoida rutiineja. Mikä on teille tärkeintä?'),say('Explore services','Tutustu palveluihin'),'what')
@@ -77,7 +130,7 @@ function portfolioReply(q,choice,previous){
  if(intent==='start')return row(say('Send Sandesh one example of a task, how long it takes and what a good result would look like. He can help you choose a small pilot and a way to measure it.','Kerro Sandeshille yhdestä tehtävästä, siihen kuluvasta ajasta ja toivotusta tuloksesta. Hän voi auttaa valitsemaan pienen kokeilun ja sopivan mittarin.'),'Sandesh · '+say('Contact','Yhteystiedot'),'contact')
  if(!intent&&org>=0&&(!key||/what did he do at|organisaatiossa/.test(q))){intent=soft?'people':tools?'tools':'role';value=org}
  if(!intent&&key){intent=tools?'stack':'case';value=key}
- if(['role','tools','people'].includes(intent)){
+ if(['role','tools','people','dates'].includes(intent)){
   const i=Number(value),name=roles[i][0],entry=localized[replyLang][15+i][2]
   const detail=entry.replace(/^.*?\)\. /,'')
   const skills=contributions[replyLang][i][2]
@@ -88,12 +141,14 @@ function portfolioReply(q,choice,previous){
   const toolQuestion=action('tools:'+i,say('Which tools did he use?','Mitä työkaluja hän käytti?'))
   const peopleQuestion=action('people:'+i,say('Which soft skill did he use here?','Mitä työelämätaitoa hän käytti tässä työssä?'))
   offer(alt,intent==='people'?toolQuestion:peopleQuestion,related?demo(related):grow)
-  return row(name+'\n'+(intent==='tools'?stack:intent==='people'?peopleExample(i,replyLang):what),say('View experience','Katso työkokemus')+' · '+name,'job'+i)
+  return row(name+'\n'+(intent==='dates'?entry.slice(entry.indexOf('(')+1,entry.indexOf('). ')):intent==='tools'?stack:intent==='people'?peopleExample(i,replyLang):what),say('View experience','Katso työkokemus')+' · '+name,'job'+i)
  }
- if(intent==='case'||intent==='stack'){
+ if(['case','stack','outcome','unknown'].includes(intent)){
   const p=portfolioProjects[value],title=p.title[replyLang]
   const brief=p.brief[replyLang].replace('I made myself','Sandesh created').replace('I built','Sandesh built').replace('itse tekemäni','Sandeshin tekemä').replace('jonka rakensin ja jota hioin','jonka Sandesh rakensi ja jota hän kehitti')
-  const description=intent==='stack'?p.tools[replyLang].join(value==='webfitlab'?'\n':' · ')+'\n\n'+say('Skills','Taidot')+' · '+p.skills[replyLang].join(' · '):brief
+  const description=intent==='unknown'?say('That detail isn’t documented for this project.','Tätä tietoa ei ole mainittu projektin kuvauksessa.'):
+   intent==='outcome'?p.outcome[replyLang].replace(/^My /,'Sandesh’s ').replace(/^I tested/,'Sandesh tested'):
+   intent==='stack'?p.tools[replyLang].join(value==='webfitlab'?'\n':' · ')+'\n\n'+say('Skills','Taidot')+' · '+p.skills[replyLang].join(' · '):brief
   offer(intent==='case'?action('stack:'+value,say('What tools did he use?','Mitä työkaluja hän käytti?')):action('case:'+value,say('What did he build?','Mitä hän rakensi?')),grow)
   return row(title+'\n'+description,say('Open project','Avaa projekti')+' · '+title,'case:'+value)
  }

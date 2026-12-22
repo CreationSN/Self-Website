@@ -48,7 +48,7 @@ for(const [code,rows] of Object.entries(localized)){
  rows[7][3]='work'
 }
 let lastCase=null,customAnswer=false
-function respond(raw,choice){const facts=localized[replyLang=detect(raw)]||windowFacts;
+function answerQuestion(raw,choice){const facts=localized[replyLang=detect(raw)]||windowFacts;
  const q=raw.toLowerCase().trim()
  customAnswer=true
  const previous=nextTurn
@@ -109,9 +109,9 @@ log.insertBefore(suggestion,log.querySelector('button'))
 function detect(raw){
  const q=raw.toLowerCase()
  if(/[ऀ-ॿ]/.test(q))return 'ne'
- if(/[äö]|\b(moi|hei|kerro|työkalut|projektit|taidot|osaa|osaako|tunteeko|vektoritieto|miten|mita|kuka|missä|mitka|kuinka|onko|kerro|voiko|voisitko|haluan|anna|yrity|paljon|osaaminen|taidot|taito|opinnot|koulutus|yhteys|kokemus|suomi|hinta|tarvitsen|osaat|miten)/.test(q))return 'fi'
- if(/\b(hi|hello|do|has|who|what|how|where|why|can|does|tell|which|business|example|contact|help|i|my|his|skills|tools|about|experience|pricing|projects)\b/.test(q))return 'en'
- return lastCase||nextTurn?replyLang:lang
+ if(/[äö]|\b(moi|hei|oliko|milloin|mitka|entä|siinä|siellä|kerro|työkalut|projektit|taidot|osaa|osaako|tunteeko|vektoritieto|miten|mita|kuka|missä|mitka|kuinka|onko|kerro|voiko|voisitko|haluan|anna|yrity|paljon|osaaminen|taidot|taito|opinnot|koulutus|yhteys|kokemus|suomi|hinta|tarvitsen|osaat|miten)/.test(q))return 'fi'
+ if(/\b(hi|hello|when|did|and|there|do|has|who|what|how|where|why|can|does|tell|which|business|example|contact|help|i|my|his|skills|tools|about|experience|pricing|projects)\b/.test(q))return 'en'
+ return lastCase||nextTurn||currentSubject?replyLang:lang
 }
 
 
